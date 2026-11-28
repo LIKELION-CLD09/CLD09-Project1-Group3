@@ -9,5 +9,5 @@ public class WalletGuardianApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(WalletGuardianApplication.class, args);
 	}
-
+	
 }
