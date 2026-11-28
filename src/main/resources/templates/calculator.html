@@ -1,49 +1,46 @@
 <!DOCTYPE html>
-<html xmlns:th="http://thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org">
     <head>
-        <title>캘린더</title>
-        <link rel="stylesheet" href=@{../static/style.css} type=@{text/html}>
+        <title>계산기</title>
+        <link rel="stylesheet" href="@{/style.css}">
         <meta charset="UTF-8"/>
     </head>
     <body>
         <nav>
             <div class="nav-bar">
-                <span class="logo"><a href="@{#}">Menu</a></span>
+                <span class="logo">메뉴</a></span>
                 
                 <div class="menu">
                     <ul class="nav-links">
                         <li>가계부</li>
                         <ul>
-                            <li><a href="@{asset.html}">총 자산 확인하기</a></li>
-                            <li><a href="@{category.html}">카테고리 별 사용내역</a></li>
-                            <li><a href="@{calculator.html}">고정지출 비율 계산기</a></li>
+                            <li>메뉴</li>
+                            <li><a href="@{category}">카테고리 별 사용내역</a></li>
+                            <li><a href="@{calculator}">고정지출 비율 계산기</a></li>
                         </ul>
                     
-                        <li><a href="@{my_info.html}">내 정보</a></li>
+                        <li><a href="@{my_info}">내 정보</a></li>
                     </ul>
                 </div>
             </div>
         </nav>
         
-        <div id="calculator">
-            <label for="income">이번 달 수입</label>
-            <input type="text" id="income" name="income" required autofocus /><br>
+        <form id="calculator">
+            <input type="text" id="in" placeholder="이번 달 수입" autofocus /><br>
         
-            <label for="income">지출1</label>
-            <input type="text" id="income" name="income" required autofocus /><br>
+            <input type="text" id="out" placeholder="지출1"required autofocus /><br>
 
-            <label for="income">지출2</label>
-            <input type="text" id="income" name="income" required autofocus /><br>
+            <input type="text" id="out" placeholder="지출2" required autofocus /><br>
 
-            <label for="income">지출2</label>
-            <input type="text" id="income" name="income" required autofocus /><br>
-
-            <button type="submit">계산하기</button>
-        </div>
+            <input type="text" id="out" placeholder="지출3" required autofocus /><br>
+            
+            <button type="button" id="calculate">계산하기</button>
+        </form>
 
         <div>
             <label for="result">고정 지출 비율 :</label>
-            <span>100%</span>
+            <span></span>
         </div>
+        <script src=""></script>
     </body>
 </html>

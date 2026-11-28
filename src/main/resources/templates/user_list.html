@@ -1,19 +1,19 @@
 <!DOCTYPE html>
-<html xmlns:th="http://thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
     <head>
         <title>캘린더</title>
-        <link rel="stylesheet" href=@{../static/style.css} type=@{text/html}>
+        <link rel="stylesheet" href="@{/style.css}">
         <meta charset="UTF-8"/>
     </head>
     <body>
         <nav>
             <div class="nav-bar">
-                <span class="logo"><a href="@{#}">Menu</a></span>
+                <span class="logo">메뉴</span>
                 
                 <div class="menu">
                     <ul class="nav-links">
-                        <li><a href="@{user_list.html}">회원조회</a></li>
-                        <li><a href="@{notice.html}">공지사항</a></li>
+                        <li><a href="@{user_list}">회원조회</a></li>
+                        <li><a href="@{notice}">공지사항</a></li>
                     </ul>
                 </div>
             </div>
@@ -22,8 +22,8 @@
         <div>
             <search>
                 <form action="./search/">
-                    <label for="user">유저검색</label>
-                    <input type="search" id="user" name="user">
+                    <label>유저검색</label>
+                    <input type="search">
                     <button type="submit">검색</button>
                 </form>
             </search>
