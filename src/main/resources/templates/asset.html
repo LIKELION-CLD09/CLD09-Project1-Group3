@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+    <head>
+        <title>캘린더</title>
+        <link rel="stylesheet" href=@{../static/style.css} type=@{text/html}>
+        <meta charset="UTF-8"/>
+    </head>
+    <body>
+        <nav>
+            <div class="nav-bar">
+                <span class="logo"><a href="@{#}">Menu</a></span>
+                
+                <div class="menu">
+                    <ul class="nav-links">
+                        <li>가계부</li>
+                        <ul>
+                            <li><a href="@{asset.html}">총 자산 확인하기</a></li>
+                            <li><a href="@{category.html}">카테고리 별 사용내역</a></li>
+                            <li><a href="@{calculator.html}">고정지출 비율 계산기</a></li>
+                        </ul>
+                    
+                        <li><a href="@{my_info.html}">내 정보</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        
+        <table id="asset">
+            <thead>
+                <tr>
+                    <th>내역</th>
+                    <th>결과</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>내역1</td>
+                    <td>결과1</td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

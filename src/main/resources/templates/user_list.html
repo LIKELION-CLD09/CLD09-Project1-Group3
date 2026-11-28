@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org">
+    <head>
+        <title>캘린더</title>
+        <link rel="stylesheet" href=@{../static/style.css} type=@{text/html}>
+        <meta charset="UTF-8"/>
+    </head>
+    <body>
+        <nav>
+            <div class="nav-bar">
+                <span class="logo"><a href="@{#}">Menu</a></span>
+                
+                <div class="menu">
+                    <ul class="nav-links">
+                        <li><a href="@{user_list.html}">회원조회</a></li>
+                        <li><a href="@{notice.html}">공지사항</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div>
+            <search>
+                <form action="./search/">
+                    <label for="user">유저검색</label>
+                    <input type="search" id="user" name="user">
+                    <button type="submit">검색</button>
+                </form>
+            </search>
+        </div>
+
+        <div>
+            회원목록
+        </div>
+    </body>
+</html>
