@@ -25,22 +25,26 @@
             </div>
         </nav>
         
-        <form id="calculator">
-            <input type="text" id="in" placeholder="이번 달 수입" autofocus /><br>
-        
-            <input type="text" id="out" placeholder="지출1"required autofocus /><br>
-
-            <input type="text" id="out" placeholder="지출2" required autofocus /><br>
-
-            <input type="text" id="out" placeholder="지출3" required autofocus /><br>
-            
+        <form id="calculator" >
+            <input class="income" type="text" th:field="*{income}">
+            <input class="pay" type="text" th:field="*{outcome1}">
+            <input class="pay" type="text" th:field="*{outcome2}">
+            <input class="pay" type="text" th:field="*{outcome3}">
             <button type="button" id="calculate">계산하기</button>
-        </form>
+            
+            <p>합계: <strong id="sum" th:text="${result}">0</strong></p>
+            
+            <script th:inline="javascript">
+                const income = document.querySelector(".income");
+                const pays = document.querySelector(".pay")
 
-        <div>
-            <label for="result">고정 지출 비율 :</label>
-            <span></span>
-        </div>
-        <script src=""></script>
+                function calculate(income, pays){
+                    const totalPay = pays[0] + pays[1] + pays[2];
+                    return income / totalPay * 100;
+                }
+
+                const result = calculate(income, pays);
+            </script>
+        </form> 
     </body>
 </html>

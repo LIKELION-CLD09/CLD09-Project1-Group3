@@ -12,8 +12,8 @@
                 
                 <div class="menu">
                     <ul class="nav-links">
-                        <li><a href="@{user_list}">회원조회</a></li>
-                        <li><a href="@{notice}">공지사항</a></li>
+                        <li><a href="@{/user_list}">회원조회</a></li>
+                        <li><a href="@{/notice}">공지사항</a></li>
                     </ul>
                 </div>
             </div>
@@ -21,9 +21,9 @@
 
         <div>
             <search>
-                <form action="./search/">
+                <form th:action="@{./search/}">
                     <label>유저검색</label>
-                    <input type="search">
+                    <input type="search" th:field="*{유저아이디}">
                     <button type="submit">검색</button>
                 </form>
             </search>
