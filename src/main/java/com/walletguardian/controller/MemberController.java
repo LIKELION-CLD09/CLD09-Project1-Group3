@@ -19,7 +19,7 @@ import java.time.YearMonth;
 @Controller
 @RequestMapping("/member")
 @RequiredArgsConstructor
-public class MemberPreviewController {
+public class MemberController {
     private final TransactionService transactions;
     private final CalendarService calendar;
 

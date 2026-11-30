@@ -6,8 +6,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
 
-@ControllerAdvice(assignableTypes = {MemberPreviewController.class, MemberManagementController.class})
-public class MemberPreviewExceptionHandler {
+@ControllerAdvice(assignableTypes = {MemberController.class, MemberManagementController.class})
+public class MemberExceptionHandler {
     @ExceptionHandler(com.walletguardian.common.MemberOperationConflictException.class)
     @ResponseStatus(HttpStatus.CONFLICT)
     public String operationConflict(com.walletguardian.common.MemberOperationConflictException exception, Model model) {
