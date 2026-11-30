@@ -33,7 +33,7 @@ public class AdminUserController {
         model.addAttribute("status", status);
         model.addAttribute("keyword", keyword);
 
-        return "admin/user/list";
+        return "user_list";
     }
 
     // 회원 상세 조회

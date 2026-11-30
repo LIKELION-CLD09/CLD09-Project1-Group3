@@ -25,7 +25,7 @@ public class AdminNoticeController {
         adminAccessService.requireAdmin(authentication);
         model.addAttribute("notices", noticeService.findAll());
 
-        return "admin/notice/list";
+        return "notice";
     }
 
     // 공지사항 등록 화면
@@ -34,7 +34,7 @@ public class AdminNoticeController {
         adminAccessService.requireAdmin(authentication);
         model.addAttribute("noticeRequest", new NoticeRequest());
 
-        return "admin/notice/create";
+        return "notice_create";
     }
 
     // 공지사항 등록
@@ -45,7 +45,7 @@ public class AdminNoticeController {
         Long adminId = adminAccessService.requireAdmin(authentication);
 
         if (bindingResult.hasErrors()){
-            return "admin/notice/create";
+            return "notice_create";
         }
 
         noticeService.create(adminId, noticeRequest);
