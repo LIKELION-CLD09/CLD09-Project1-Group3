@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{member/fragments :: head('계좌 목록')}"></head>
+<body>
+<aside th:replace="~{member/fragments :: sidebar}"></aside>
+<main>
+    <h1>내 계좌</h1>
+    <p>총자산 <strong th:text="${totalAssets}">0</strong>원</p>
+    <p>ACTIVE 계좌만 표시합니다. 계좌 등록,재등록은 현재 제공하지 않습니다.</p>
+    <p th:if="${#lists.isEmpty(accounts)}">연결된 계좌가 없습니다.</p>
+    <table th:unless="${#lists.isEmpty(accounts)}">
+        <thead><tr><th>은행</th><th>계좌번호</th><th>별칭</th><th>잔액</th><th>상세</th></tr></thead>
+        <tbody><tr th:each="account : ${accounts}">
+            <td th:text="${account.bankName}"></td>
+            <td th:text="${account.accountNumber}"></td>
+            <td th:text="${account.accountName}"></td>
+            <td><span th:text="${account.balanceText()}"></span>원</td>
+            <td><a th:href="@{/member/accounts/{id}(id=${account.accountId})}">상세 조회</a></td>
+        </tr></tbody>
+    </table>
+</main>
+</body>
+</html>
+
