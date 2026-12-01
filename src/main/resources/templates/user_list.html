@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+    <head>
+        <title>캘린더</title>
+        <link rel="stylesheet" href="@{/style.css}">
+        <meta charset="UTF-8"/>
+    </head>
+    <body>
+        <nav>
+            <div class="nav-bar">
+                <span class="logo">메뉴</span>
+                
+                <div class="menu">
+                    <ul class="nav-links">
+                        <li><a href="@{/user_list}">모니터링</a></li>
+                        <li><a href="@{/user_list}">회원조회</a></li>
+                        <li><a href="@{/notice}">공지사항</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <div class="user_list">
+            <p>회원목록 조회</p>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col">user_id</th>
+                        <th scope="col">아이디</th>
+                        <th scope="col">비밀번호</th>
+                        <th scope="col">닉네임</th>
+                        <th scope="col">상태</th>
+                        <th scope="col">생성시간</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="user : ${users}">
+                        <td th:text="${user.id}">user_id</td>
+                        <td th:text="${user.loginId}">loginId</td>
+                        <td th:text="${user.password}">password</td>
+                        <td th:text="${user.nickname}">nickname</td>
+                        <td th:text="${user.status}">status</td>
+                        <td th:text="${user.createdAt}">createdAt</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </body>
+</html>
