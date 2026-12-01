@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>달력</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}" href="../static/css/app.css">
+    <script defer th:src="@{/js/calender.js}" src="../static/js/calender.js"></script>
+</head>
+<body class="layout">
+    <nav class="sidebar">
+        <div class="menu">
+            <a class="menu-title on" th:href="@{/home}" href="home.html">가계부</a>
+            <div class="submenu">
+                <a th:href="@{/asset}" href="asset.html">총 자산 확인하기</a>
+                <a th:href="@{/category}" href="category.html">카테고리별 사용내역</a>
+                <a th:href="@{/calculator}" href="calculator.html">월 고정지출 비율 계산기</a>
+                <a th:href="@{/transfer}" href="transfer.html">송금</a>
+            </div>
+        </div>
+        <div class="menu">
+            <a class="menu-title" th:href="@{/mypage/view}" href="mypage-view.html">내 정보</a>
+            <div class="submenu">
+                <a th:href="@{/mypage/view}" href="mypage-view.html">내 정보 조회</a>
+                <a th:href="@{/mypage/edit}" href="mypage-edit.html">내 정보 수정</a>
+            </div>
+        </div>
+        <form class="logout" th:action="@{/logout}" method="post">
+            <button type="submit">로그아웃</button>
+        </form>
+    </nav>
+    <main class="content">
+        <section class="panel calendar" th:attr="data-month=${month}">
+            <div class="month">
+                <button type="button" class="prev" aria-label="이전 달">‹</button>
+                <h1 class="date"></h1>
+                <button type="button" class="next" aria-label="다음 달">›</button>
+            </div>
+            <div class="weekdays"><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div><div>일</div></div>
+            <div class="days"></div>
+            <ul class="day-data" hidden>
+                <li hidden th:each="d : ${days}" th:attr="hidden=null,data-date=${d.date},data-income=${d.incomeText()},data-expense=${d.expenseText()}"></li>
+            </ul>
+            <div class="popup" hidden>
+                <button type="button" class="close" aria-label="닫기">×</button>
+                <h2 class="popup-date"></h2>
+                <p>수입 <strong class="popup-income"></strong></p>
+                <p>지출 <strong class="popup-expense"></strong></p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

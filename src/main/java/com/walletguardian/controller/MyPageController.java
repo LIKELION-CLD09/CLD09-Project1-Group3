@@ -27,7 +27,7 @@ public class MyPageController {
     public String myInfoPage(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
         Long userId = userDetails.getUser().getUserId();
         model.addAttribute("user", userService.getUser(userId));
-        model.addAttribute("accounts", accountService.getActiveAccounts(userId));
+        model.addAttribute("accounts", accountService.findAccounts(userId));
         return "my_info";
     }
 
@@ -69,9 +69,10 @@ public class MyPageController {
                                 RedirectAttributes redirectAttributes) {
         try {
             Long userId = userDetails.getUser().getUserId();
-            accountService.deleteAccount(userId, accountId);
-            redirectAttributes.addFlashAttribute("message", "계좌가 삭제되었습니다.");
-        } catch (IllegalArgumentException e) {
+            accountService.disconnect(userId, accountId);
+            redirectAttributes.addFlashAttribute("message", "계좌 연결이 해제되었습니다.");
+        } catch (IllegalArgumentException | com.walletguardian.common.MemberOperationConflictException
+                 | com.walletguardian.common.MemberDataNotFoundException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
         return "redirect:/my_info";

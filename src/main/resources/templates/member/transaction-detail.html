@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{member/fragments :: head('거래 상세')}"></head>
+<body>
+<aside th:replace="~{member/fragments :: sidebar}"></aside>
+<main>
+    <h1>거래 상세</h1>
+    <p role="status" th:if="${message}" th:text="${message}"></p>
+    <dl>
+        <dt>거래 ID</dt><dd th:text="${transaction.transactionId}"></dd>
+        <dt>계좌 ID</dt><dd><a th:href="@{/member/accounts/{id}(id=${transaction.accountId})}"
+                            th:text="${transaction.accountId}"></a></dd>
+        <dt>일시</dt><dd th:text="${#temporals.format(transaction.transactionAt, 'yyyy-MM-dd HH:mm:ss')}"></dd>
+        <dt>유형</dt><dd th:text="${transaction.transactionType}"></dd>
+        <dt>금액</dt><dd><span th:text="${transaction.amountText()}"></span>원</dd>
+        <dt>고정 거래</dt><dd th:text="${transaction.fixed ? '예' : '아니오'}"></dd>
+    </dl>
+    <form th:if="${transaction.categoryEditable()}" method="post"
+          th:action="@{/member/transactions/{id}/category(id=${transaction.transactionId})}">
+        <label for="categoryId">카테고리</label>
+        <select id="categoryId" name="categoryId">
+            <option value="" th:selected="${transaction.categoryId == null}">미지정</option>
+            <option th:each="category : ${categories}" th:value="${category.categoryId}"
+                    th:text="${category.categoryName}"
+                    th:selected="${category.categoryId == transaction.categoryId}"></option>
+        </select>
+        <button type="submit">카테고리 변경</button>
+    </form>
+    <p th:unless="${transaction.categoryEditable()}">송금 거래에는 카테고리를 지정하지 않습니다.</p>
+    <form method="post" th:action="@{/member/transactions/{id}/memo(id=${transaction.transactionId})}">
+        <label for="memo">메모</label>
+        <textarea id="memo" name="memo" rows="4" th:text="${transaction.memo}"></textarea>
+        <button type="submit">메모 저장</button>
+        <p>최대 255자. 빈 내용으로 저장하면 메모를 비웁니다.</p>
+    </form>
+    <p>거래 금액,유형,일시는 수정할 수 없습니다.</p>
+</main>
+</body>
+</html>
+

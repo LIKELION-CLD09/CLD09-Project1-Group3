@@ -6,6 +6,8 @@ import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 
+// 기존 계좌 조회 및 별칭,연결 상태 변경용 매핑
+// 신규 계좌 생성 기능은 없음
 import java.math.BigDecimal;
 
 @Entity

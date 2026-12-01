@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head(title)">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${title}">기능 검증</title>
+    <link rel="stylesheet" th:href="@{/css/member.css}">
+</head>
+<body>
+<aside th:fragment="sidebar">
+    <strong>지갑수비대</strong>
+    <p>백엔드 기능 검증용 임시 화면</p>
+    <nav aria-label="회원 기능">
+        <a th:href="@{/member/calendar}">달력</a>
+        <a th:href="@{/member/transactions}">거래 내역</a>
+        <a th:href="@{/member/accounts}">계좌 관리</a>
+        <a th:href="@{/member/categories}">카테고리 관리</a>
+        <a th:href="@{/member/statistics}">자산,고정 지출</a>
+    </nav>
+</aside>
+</body>
+</html>
+

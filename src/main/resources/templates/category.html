@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"  lang="ko">
+    <head>
+        <title>카테고리 별 사용내역</title>
+        <link rel="stylesheet" th:href="@{/style.css}">
+        <meta charset="UTF-8"/>
+    </head>
+    <body>
+        <nav>
+            <div class="nav-bar">
+                <span class="logo">메뉴</span>
+                
+                <div class="menu">
+                    <ul class="nav-links">
+                        <li>가계부</li>
+                        <ul>
+                            <li><a th:href="@{/asset}">총 자산 확인하기</a></li>
+                            <li><a th:href="@{/category}">카테고리 별 사용내역</a></li>
+                            <li><a th:href="@{/calculator}">고정지출 비율 계산기</a></li>
+                        </ul>
+                    
+                        <li><a th:href="@{/my_info}">내 정보</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        
+        <select name="categories" id="category-select">
+            <option value="food">음식</option>
+            <option value="food">여가</option>
+            <option value="food">공부</option>
+        </select>
+        <br>
+        <table>
+            <thead>
+                <th>
+                    <tr>언제</tr>
+                    <tr>어디서</tr>
+                    <tr>무엇을</tr>
+                </th>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>언제1</td>
+                    <td>어디서1</td>
+                    <td>무엇을1</td>
+                </tr>
+            </tbody>
+        </table>
+    </body>
+</html>

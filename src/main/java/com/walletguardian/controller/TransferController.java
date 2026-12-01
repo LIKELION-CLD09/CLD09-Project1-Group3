@@ -27,13 +27,11 @@ public class TransferController {
     @GetMapping({"/asset", "/transfer"})
     public String assetPage(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
         Long userId = userDetails.getUser().getUserId();
-        List<Account> accounts = accountService.getActiveAccounts(userId);
+        var accounts = accountService.findAccounts(userId);
 
-        BigDecimal totalAsset = accounts.stream()
-                .map(Account::getBalance)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        BigDecimal totalAsset = accountService.totalAssets(userId);
 
-        model.addAttribute("asset", totalAsset);
+        model.addAttribute("asset", totalAsset.stripTrailingZeros().toPlainString());
         model.addAttribute("accounts", accounts);
         return "asset";
     }
