@@ -28,7 +28,7 @@ public class HomeController {
         model.addAttribute("month", selected);
         model.addAttribute("days", calendar.findMonth(memberId(authentication), selected));
         model.addAttribute("offset", selected.atDay(1).getDayOfWeek().getValue() - 1);
-        return "calender";
+        return "calendar";
     }
 
     @GetMapping("/calculator")
