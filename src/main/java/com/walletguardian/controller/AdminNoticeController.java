@@ -14,13 +14,12 @@ import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequiredArgsConstructor
-@RequestMapping("/admin/notices")
 public class AdminNoticeController {
     private final NoticeService noticeService;
     private final AdminAccessService adminAccessService;
 
     // 관리자 공지사항 목록 조회
-    @GetMapping
+    @GetMapping({"/admin/notices", "/notice"})
     public String list(Authentication authentication, Model model){
         adminAccessService.requireAdmin(authentication);
         model.addAttribute("notices", noticeService.findAll());
@@ -29,7 +28,7 @@ public class AdminNoticeController {
     }
 
     // 공지사항 등록 화면
-    @GetMapping("/new")
+    @GetMapping({"/admin/notices/new", "/notice_create"})
     public String createForm(Authentication authentication, Model model){
         adminAccessService.requireAdmin(authentication);
         model.addAttribute("noticeRequest", new NoticeRequest());
@@ -38,7 +37,7 @@ public class AdminNoticeController {
     }
 
     // 공지사항 등록
-    @PostMapping
+    @PostMapping({"/admin/notices", "/notice"})
     public String create(Authentication authentication,
                          @Valid @ModelAttribute NoticeRequest noticeRequest,
                          BindingResult bindingResult){
@@ -50,11 +49,11 @@ public class AdminNoticeController {
 
         noticeService.create(adminId, noticeRequest);
 
-        return "redirect:/admin/notices";
+        return "redirect:/notice";
     }
 
     // 공지사항 수정 화면
-    @GetMapping("/{noticeId}/edit")
+    @GetMapping("/admin/notices/{noticeId}/edit")
     public String editForm(Authentication authentication, @PathVariable Long noticeId, Model model){
         adminAccessService.requireAdmin(authentication);
 
@@ -71,7 +70,7 @@ public class AdminNoticeController {
     }
 
     // 공지사항 수정
-    @PostMapping("/{noticeId}/edit")
+    @PostMapping("/admin/notices/{noticeId}/edit")
     public String update(Authentication authentication,
                          @PathVariable Long noticeId,
                          @Valid @ModelAttribute NoticeRequest noticeRequest,
@@ -86,16 +85,16 @@ public class AdminNoticeController {
 
         noticeService.update(noticeId, noticeRequest);
 
-        return "redirect:/admin/notices";
+        return "redirect:/notice";
     }
 
     // 공지사항 삭제
-    @PostMapping("/{noticeId}/delete")
+    @PostMapping("/admin/notices/{noticeId}/delete")
     public String delete(Authentication authentication, @PathVariable Long noticeId){
         adminAccessService.requireAdmin(authentication);
 
         noticeService.delete(noticeId);
 
-        return "redirect:/admin/notices";
+        return "redirect:/notice";
     }
 }

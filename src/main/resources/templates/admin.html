@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <title>관리자 페이지</title>
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <meta charset="UTF-8"/>
+</head>
+<body>
+<nav>
+    <div class="nav-bar">
+        <span class="logo">메뉴</span>
+
+        <div class="menu">
+            <ul class="nav-links">
+                <li><a th:href="@{/monitoring}">모니터링</a></li>
+                <li><a th:href="@{/user_list}">회원조회</a></li>
+                <li><a th:href="@{/notice}">공지사항</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+</body>
+</html>
