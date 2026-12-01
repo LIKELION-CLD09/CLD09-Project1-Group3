@@ -65,3 +65,6 @@ public interface TransactionRepository extends Repository<Transaction, Long> {
                         @Param("memo") String memo);
 }
 
+
+public interface TransactionRepository extends JpaRepository<Transaction, Long> {
+}

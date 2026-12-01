@@ -34,3 +34,8 @@ public interface AccountRepository extends Repository<Account, Long> {
                               @Param("active") AccountStatus active, @Param("deleted") AccountStatus deleted);
 }
 
+public interface AccountRepository extends JpaRepository<Account, Long> {
+    List<Account> findByUserAndStatus(User user, AccountStatus status);
+    Optional<Account> findByAccountNumberAndStatus(String accountNumber, AccountStatus status);
+    boolean existsByAccountNumberAndStatus(String accountNumber, AccountStatus status);
+}
