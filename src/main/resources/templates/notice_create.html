@@ -2,10 +2,11 @@
 <html xmlns:th="http://www.thymeleaf.org">
     <head>
         <title>캘린더</title>
-        <link rel="stylesheet" href="@{/style.css}">
+        <link rel="stylesheet" th:href="@{/style.css}" href="../static/style.css">
+        <link rel="stylesheet" th:href="@{/notice.css}" href="../static/notice.css">
         <meta charset="UTF-8"/>
     </head>
-    <body>
+    <body class="notice-page">
         <nav>
             <div class="nav-bar">
                 <span class="logo">메뉴</span>
@@ -19,14 +20,14 @@
             </div>
         </nav>
 
-        <div>
-            <form action="@{/notice}">
+        <div class="notice-card">
+            <form class="notice-form" action="@{/notice}">
                 <label for="title">제목</label>
                 <input type="text" id="title" name="title">
                 <br>
                 <label for="content">내용</label>
                 <textarea name="content" id="content">내용을 입력하시오</textarea>
-                <button type="submit">등록하기</button>
+                <button type="submit" class="notice-button">등록하기</button>
             </form>
         </div>
     </body>
