@@ -24,16 +24,26 @@ public class TransferController {
     private final AccountService accountService;
     private final TransferService transferService;
 
-    @GetMapping({"/asset", "/transfer"})
+    @GetMapping("/asset")
     public String assetPage(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
         Long userId = userDetails.getUser().getUserId();
         var accounts = accountService.findAccounts(userId);
-
         BigDecimal totalAsset = accountService.totalAssets(userId);
 
         model.addAttribute("asset", totalAsset.stripTrailingZeros().toPlainString());
         model.addAttribute("accounts", accounts);
         return "asset";
+    }
+
+    @GetMapping("/transfer")
+    public String transferPage(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+        Long userId = userDetails.getUser().getUserId();
+        var accounts = accountService.findAccounts(userId);
+        BigDecimal totalAsset = accountService.totalAssets(userId);
+
+        model.addAttribute("asset", totalAsset.stripTrailingZeros().toPlainString());
+        model.addAttribute("accounts", accounts);
+        return "transfer";
     }
 
     @PostMapping({"/asset/transfer", "/transfer"})
@@ -47,6 +57,7 @@ public class TransferController {
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
-        return "redirect:/asset";
+        return "redirect:/transfer";
     }
 }
+
