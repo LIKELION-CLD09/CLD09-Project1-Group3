@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>카테고리 별 사용내역</title>
+        <link rel="stylesheet" href=@{/style.css}>
+        <meta charset="UTF-8"/>
+    </head>
+    <body>
+        <nav>
+            <div class="nav-bar">
+                <span class="logo">메뉴</span>
+                
+                <div class="menu">
+                    <ul class="nav-links">
+                        <li>가계부</li>
+                        <ul>
+                            <li><a href="@{/asset}">총 자산 확인하기</a></li>
+                            <li><a href="@{/category}">카테고리 별 사용내역</a></li>
+                            <li><a href="@{/calculator}">고정지출 비율 계산기</a></li>
+                        </ul>
+                    
+                        <li><a href="@{/mypage-view}">내 정보</a></li>
+                        <li><a href="@{/mypage-edit}">내 정보 수정</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        
+        <form th:action="@{/mypage/edit}" method="post">
+            <label for="newId">새 아이디</label>
+            <input type="id" id="newId" name="newId" required>
+            <button type="submit">완료</button>
+        </form>
+        
+        <form th:action="@{/mypage/edit}" method="post">
+            <label for="newPassword">새 비밀번호</label>
+            <input type="password" id="newPassword" name="newPassword" required>
+            <button type="submit">완료</button>
+        </form>
+        
+        <form th:action="@{/mypage/edit}" method="post">
+            <label for="newId">새 아이디</label>
+            <input type="id" id="newId" name="newId" required>
+            <button type="submit">완료</button>
+        </form>
+
+        <div>
+            <h3>등록된 계좌</h3>
+        
+            <ul>
+                <li th:each="account : ${accounts}">
+                    <span th:text="${account.accountNumber}">110-123-456789</span>
+        
+                    <form th:action="@{/accounts/{accountId}/delete}" method="post" style="display:inline;">
+                        <button type="submit">삭제하기</button>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </body>
+</html>
