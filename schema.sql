@@ -34,14 +34,16 @@ CREATE TABLE accounts (
 
 -- 3. categories (카테고리)
 CREATE TABLE categories (
-                            category_id      BIGINT      NOT NULL AUTO_INCREMENT,
-                            user_id          BIGINT      NOT NULL,
-                            category_name    VARCHAR(50) NOT NULL,
-                            transaction_type VARCHAR(20) NOT NULL,
-                            created_at       DATETIME    NOT NULL,
-                            CONSTRAINT pk_categories PRIMARY KEY (category_id),
-                            CONSTRAINT fk_categories_user_id_users
-                                FOREIGN KEY (user_id) REFERENCES users (user_id)
+    category_id      BIGINT      NOT NULL AUTO_INCREMENT,
+    user_id          BIGINT      NOT NULL,
+    category_name    VARCHAR(50) COLLATE utf8mb4_bin NOT NULL,
+    transaction_type VARCHAR(20) NOT NULL,
+    created_at       DATETIME    NOT NULL,
+    CONSTRAINT pk_categories PRIMARY KEY (category_id),
+    CONSTRAINT uq_categories_user_type_name
+        UNIQUE (user_id, transaction_type, category_name),
+    CONSTRAINT fk_categories_user_id_users
+        FOREIGN KEY (user_id) REFERENCES users (user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- 4. transfers (송금) - transactions의 transfer_id FK가 참조하므로 먼저 생성
@@ -81,13 +83,22 @@ CREATE TABLE transactions (
 
 -- 6. notices (공지사항)
 CREATE TABLE notices (
-                         notice_id  BIGINT       NOT NULL AUTO_INCREMENT,
-                         admin_id   BIGINT       NOT NULL,
-                         title      VARCHAR(200) NOT NULL,
-                         content    TEXT         NOT NULL,
-                         created_at DATETIME     NOT NULL,
-                         updated_at DATETIME     NOT NULL,
-                         CONSTRAINT pk_notices PRIMARY KEY (notice_id),
-                         CONSTRAINT fk_notices_admin_id_users
-                             FOREIGN KEY (admin_id) REFERENCES users (user_id)
+    notice_id  BIGINT       NOT NULL AUTO_INCREMENT,
+    admin_id   BIGINT       NOT NULL,
+    title      VARCHAR(200) NOT NULL,
+    content    TEXT         NOT NULL,
+    created_at DATETIME     NOT NULL,
+    updated_at DATETIME     NOT NULL,
+    CONSTRAINT pk_notices PRIMARY KEY (notice_id),
+    CONSTRAINT fk_notices_admin_id_users
+     FOREIGN KEY (admin_id) REFERENCES users (user_id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 회원 및 계좌 상태: 대소문자를 구분하여 대문자 상태값만 허용
+ALTER TABLE users
+    ADD CONSTRAINT chk_users_status
+        CHECK (status COLLATE utf8mb4_bin IN ('ACTIVE', 'DORMANT', 'DELETED'));
+
+ALTER TABLE accounts
+    ADD CONSTRAINT chk_accounts_status
+        CHECK (status COLLATE utf8mb4_bin IN ('ACTIVE', 'INACTIVE', 'DELETED'));

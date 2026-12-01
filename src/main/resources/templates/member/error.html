@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{member/fragments :: head('처리 안내')}"></head>
+<body>
+<aside th:replace="~{member/fragments :: sidebar}"></aside>
+<main>
+    <h1>요청을 처리할 수 없습니다</h1>
+    <p role="alert" th:text="${message}"></p>
+    <a th:href="@{/member/transactions}">거래 목록으로</a>
+</main>
+</body>
+</html>
+

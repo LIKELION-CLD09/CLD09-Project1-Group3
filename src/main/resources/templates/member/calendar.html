@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{member/fragments :: head('달력')}"></head>
+<body>
+<aside th:replace="~{member/fragments :: sidebar}"></aside>
+<main>
+    <h1>월별 수입,지출</h1>
+    <form method="get" th:action="@{/member/calendar}">
+        <label for="month">조회 월</label>
+        <input id="month" name="month" type="month" th:value="${month}" required>
+        <button type="submit">조회</button>
+    </form>
+    <p>한국 시간 기준</p>
+    <div class="calendar">
+        <strong th:each="weekday : ${ {'월','화','수','목','금','토','일'} }" th:text="${weekday}"></strong>
+        <div class="empty" th:if="${offset > 0}" th:each="i : ${#numbers.sequence(1, offset)}"></div>
+        <article th:each="day : ${days}">
+            <a th:href="@{/member/transactions(date=${day.date})}"
+               th:text="${day.date.dayOfMonth + '일'}">1일</a>
+            <p>수입 <span th:text="${day.incomeText()}">0</span>원</p>
+            <p>지출 <span th:text="${day.expenseText()}">0</span>원</p>
+        </article>
+    </div>
+</main>
+</body>
+</html>
+
