@@ -26,20 +26,31 @@
         </nav>
         
         <div>
-            아이디 <th:text>아이디 출력</th:text>
-            <button type="submit">수정하기</button>
+            아이디 :<span th:text="${member.id}">1234</span>
+        </div>
+        
+        <div>
+            비밀번호 :<span th:text="${member.password}">1234</span>
+        </div>
+        
+        <div>
+            닉네임 :<span th:text="${member.nickname}">닉네임</span>
         </div>
         <div>
-            비밀번호 <th:text>비밀번호 출력</th:text>
-            <button type="submit">수정하기</button>
-        </div>
-        <div>
-            닉네임 <th:text>닉네임 출력</th:text>
-            <button type="submit">수정하기</button>
-        </div>
-        <div>
-            계좌번호 <th:text>계좌번호 출력</th:text>
-            <button type="submit">추가하기</button>
+            <table class="accounts">
+                <thead>
+                    <tr>
+                        <th scope="col">번호</th>
+                        <th scope="col">계좌번호</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="account, stat : ${accounts}">
+                        <td th:text="${stat.index}">1</td>
+                        <td th:text="${account.number}">1234</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
     </body>
 </html>

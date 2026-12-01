@@ -4,6 +4,17 @@
         <title>총 자산 확인</title>
         <link rel="stylesheet" th:href="@{/style.css}"/>
         <meta charset="UTF-8"/>
+        <style>
+            nav{
+                background-color: yellow;
+                width: 150px;
+                border-radius: 10px;
+            }
+            .asset{
+                background-color: orange;
+                text-align: center;
+            }
+        </style>
     </head>
     <body>
         <nav>
@@ -20,7 +31,7 @@
             </div>
         </nav>
         
-        <div id="asset">
+        <div class="asset">
             총 자산 <p th:text="${asset}"></p>
             <p th:each="account, stat: ${accounts}" th:text="|계좌${stat.index}: ${account.balance}원|"></p>
         </div>

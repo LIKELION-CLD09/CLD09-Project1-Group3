@@ -5,14 +5,9 @@
         <!-- <link rel="stylesheet" th:href="@{/style.css}"> -->
         <meta charset="UTF-8"/>
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <style>
-            body{
-                background-color: orange;
-            }
-        </style>
     </head>
     <body>
-        <div>
+        <div class="login">
             <h1>로그인</h1>
             <form th:action="@{/api/auth/login}" method="post">
                 <div>
@@ -27,7 +22,7 @@
             </form>
         </div>
         <hr>
-        <div>
+        <div class="signup">
             <h1>회원가입</h1>
             <form th:action="@{/api/auth/signup}" method="post">
                 <div>
