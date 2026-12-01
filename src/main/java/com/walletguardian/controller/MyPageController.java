@@ -17,30 +17,21 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
-@RequestMapping("/mypage")
 @RequiredArgsConstructor
 public class MyPageController {
 
     private final UserService userService;
     private final AccountService accountService;
 
-    @GetMapping("/view")
-    public String viewPage(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+    @GetMapping({"/my_info", "/mypage/view", "/mypage/edit"})
+    public String myInfoPage(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
         Long userId = userDetails.getUser().getUserId();
         model.addAttribute("user", userService.getUser(userId));
         model.addAttribute("accounts", accountService.getActiveAccounts(userId));
-        return "mypage-view";
+        return "my_info";
     }
 
-    @GetMapping("/edit")
-    public String editPage(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
-        Long userId = userDetails.getUser().getUserId();
-        model.addAttribute("user", userService.getUser(userId));
-        model.addAttribute("accounts", accountService.getActiveAccounts(userId));
-        return "mypage-edit";
-    }
-
-    @PostMapping("/edit")
+    @PostMapping({"/my_info/edit", "/mypage/edit"})
     public String updateMyPage(@AuthenticationPrincipal CustomUserDetails userDetails,
                                @ModelAttribute MyPageUpdateForm form,
                                HttpServletRequest request,
@@ -69,10 +60,10 @@ public class MyPageController {
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
-        return "redirect:/mypage/edit";
+        return "redirect:/my_info";
     }
 
-    @PostMapping("/accounts/{accountId}/delete")
+    @PostMapping({"/my_info/accounts/{accountId}/delete", "/mypage/accounts/{accountId}/delete"})
     public String deleteAccount(@AuthenticationPrincipal CustomUserDetails userDetails,
                                 @PathVariable Long accountId,
                                 RedirectAttributes redirectAttributes) {
@@ -83,6 +74,6 @@ public class MyPageController {
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
-        return "redirect:/mypage/edit";
+        return "redirect:/my_info";
     }
 }

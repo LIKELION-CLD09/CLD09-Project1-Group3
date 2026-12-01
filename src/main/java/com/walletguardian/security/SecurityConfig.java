@@ -22,13 +22,13 @@ public class SecurityConfig {
         http
                 .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/signup", "/login", "/css/**", "/js/**").permitAll()
+                        .requestMatchers("/", "/api/auth/signup", "/api/auth/login", "/*.css", "/*.js", "/css/**", "/js/**").permitAll()
                         .anyRequest().authenticated()
                 )
                 .formLogin(login -> login
                         .loginPage("/")
-                        .loginProcessingUrl("/login")
-                        .usernameParameter("loginId")
+                        .loginProcessingUrl("/api/auth/login")
+                        .usernameParameter("username")
                         .passwordParameter("password")
                         .defaultSuccessUrl("/home", true)
                         .failureUrl("/?error=true")

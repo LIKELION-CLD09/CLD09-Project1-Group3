@@ -23,18 +23,18 @@ public class UserService {
 
     @Transactional
     public void signup(SignupForm form) {
-        if (form.getLoginId() == null || form.getLoginId().isBlank()
+        if (form.getUsername() == null || form.getUsername().isBlank()
                 || form.getPassword() == null || form.getPassword().isBlank()
                 || form.getNickname() == null || form.getNickname().isBlank()) {
             throw new IllegalArgumentException("모든 항목을 입력해 주세요.");
         }
 
-        if (userRepository.existsByLoginId(form.getLoginId().trim())) {
+        if (userRepository.existsByLoginId(form.getUsername().trim())) {
             throw new IllegalArgumentException("이미 사용 중인 아이디입니다.");
         }
 
         String encodedPassword = passwordEncoder.encode(form.getPassword());
-        User user = new User(form.getLoginId().trim(), encodedPassword, form.getNickname().trim());
+        User user = new User(form.getUsername().trim(), encodedPassword, form.getNickname().trim());
         userRepository.save(user);
     }
 
