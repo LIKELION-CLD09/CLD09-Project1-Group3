@@ -30,7 +30,20 @@ public class SecurityConfig {
                         .loginProcessingUrl("/api/auth/login")
                         .usernameParameter("username")
                         .passwordParameter("password")
-                        .defaultSuccessUrl("/home", true)
+                        .successHandler((request, response,
+                                         authentication) -> {
+
+                            boolean isAdmin = authentication.getAuthorities()
+                                    .stream()
+                                    .anyMatch(authority ->
+                                            authority.getAuthority().equals("ROLE_ADMIN"));
+
+                            if (isAdmin) {
+                                response.sendRedirect(request.getContextPath() + "/admin");
+                            } else {
+                                response.sendRedirect(request.getContextPath() + "/home");
+                            }
+                        })
                         .failureUrl("/?error=true")
                         .permitAll()
                 )
