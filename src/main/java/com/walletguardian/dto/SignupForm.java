@@ -6,7 +6,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class SignupForm {
-    private String username;
+    private String loginId;
     private String password;
     private String nickname;
 }
