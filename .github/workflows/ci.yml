@@ -1,0 +1,27 @@
+name: Wallet Guardian CI
+
+on:
+  push:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: oracle
+          java-version: '21'
+
+      - name: Gradle Permission
+        run: chmod +x gradlew
+
+      - name: Gradle Build
+        run: ./gradlew clean bootJar
