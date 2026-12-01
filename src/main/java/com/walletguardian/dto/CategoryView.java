@@ -1,7 +1,7 @@
 package com.walletguardian.dto;
 
 import com.walletguardian.domain.Category;
-import com.walletguardian.domain.TransactionType;
+import com.walletguardian.common.TransactionType;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 

@@ -1,8 +1,8 @@
 const calender = document.querySelector(".calender"),
-        date = document.querySelector(".date"),
-        daysContainer = document.querySelector(".days"),
-        prev = document.querySelector(".prev"),
-        next = document.querySelector(".next");
+    date = document.querySelector(".date"),
+    daysContainer = document.querySelector(".days"),
+    prev = document.querySelector(".prev"),
+    next = document.querySelector(".next");
 
 let today = new Date();
 let month = today.getMonth();

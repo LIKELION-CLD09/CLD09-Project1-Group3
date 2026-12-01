@@ -1,6 +1,6 @@
 package com.walletguardian.service;
 
-import com.walletguardian.domain.TransactionType;
+import com.walletguardian.common.TransactionType;
 import com.walletguardian.dto.CalendarDay;
 import com.walletguardian.repository.TransactionRepository;
 import lombok.RequiredArgsConstructor;

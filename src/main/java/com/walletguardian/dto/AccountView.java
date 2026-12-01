@@ -1,7 +1,7 @@
 package com.walletguardian.dto;
 
 import com.walletguardian.domain.Account;
-import com.walletguardian.domain.AccountStatus;
+import com.walletguardian.common.AccountStatus;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import java.math.BigDecimal;

@@ -2,6 +2,8 @@ package com.walletguardian.service;
 
 import com.walletguardian.common.*;
 import com.walletguardian.domain.*;
+import com.walletguardian.common.AccountStatus;
+import com.walletguardian.common.TransactionType;
 import com.walletguardian.dto.CategoryView;
 import com.walletguardian.repository.*;
 import lombok.RequiredArgsConstructor;

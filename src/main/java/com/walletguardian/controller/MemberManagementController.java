@@ -1,7 +1,7 @@
 package com.walletguardian.controller;
 
-import com.walletguardian.dto.AuthenticatedMember;
-import com.walletguardian.domain.TransactionType;
+import com.walletguardian.security.CustomUserDetails;
+import com.walletguardian.common.TransactionType;
 import com.walletguardian.service.*;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -78,16 +78,16 @@ public class MemberManagementController {
     public String statistics(Authentication authentication,
             @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM") YearMonth month, Model model) {
         model.addAttribute("statistics", statistics.findMonth(memberId(authentication), month));
-        return "member/statistics";
+        return "calculator";
     }
 
     private Long memberId(Authentication authentication) {
         if (authentication == null || !authentication.isAuthenticated()
-                || !(authentication.getPrincipal() instanceof AuthenticatedMember member)
-                || member.userId() == null || member.userId() <= 0) {
+                || !(authentication.getPrincipal() instanceof CustomUserDetails member)
+                || member.getUser().getUserId() == null || member.getUser().getUserId() <= 0) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "인증된 회원 ID 연동이 필요합니다.");
         }
-        return member.userId();
+        return member.getUser().getUserId();
     }
 }
 
