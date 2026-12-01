@@ -1,5 +1,6 @@
 package com.walletguardian.controller;
 
+import com.walletguardian.domain.Account;
 import com.walletguardian.dto.TransferForm;
 import com.walletguardian.security.CustomUserDetails;
 import com.walletguardian.service.AccountService;
@@ -11,25 +12,33 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.math.BigDecimal;
+import java.util.List;
+
 @Controller
-@RequestMapping("/transfer")
 @RequiredArgsConstructor
 public class TransferController {
 
     private final AccountService accountService;
     private final TransferService transferService;
 
-    @GetMapping
-    public String transferPage(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+    @GetMapping({"/asset", "/transfer"})
+    public String assetPage(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
         Long userId = userDetails.getUser().getUserId();
-        model.addAttribute("accounts", accountService.getActiveAccounts(userId));
-        return "transfer";
+        List<Account> accounts = accountService.getActiveAccounts(userId);
+
+        BigDecimal totalAsset = accounts.stream()
+                .map(Account::getBalance)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        model.addAttribute("asset", totalAsset);
+        model.addAttribute("accounts", accounts);
+        return "asset";
     }
 
-    @PostMapping
+    @PostMapping({"/asset/transfer", "/transfer"})
     public String executeTransfer(@AuthenticationPrincipal CustomUserDetails userDetails,
                                   @ModelAttribute TransferForm form,
                                   RedirectAttributes redirectAttributes) {
@@ -40,6 +49,6 @@ public class TransferController {
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
-        return "redirect:/transfer";
+        return "redirect:/asset";
     }
 }

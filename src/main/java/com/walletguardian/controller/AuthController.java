@@ -20,7 +20,7 @@ public class AuthController {
         return "index";
     }
 
-    @PostMapping("/signup")
+    @PostMapping("/api/auth/signup")
     public String signup(@ModelAttribute SignupForm form, RedirectAttributes redirectAttributes) {
         try {
             userService.signup(form);
