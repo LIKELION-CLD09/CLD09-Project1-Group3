@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
     <head>
         <title>캘린더</title>
-        <link rel="stylesheet" href="@{style.css}">
+        <link rel="stylesheet" href="@{/style.css}">
         <meta charset="UTF-8"/>
     </head>
     <body>
@@ -12,17 +12,32 @@
                 
                 <div class="menu">
                     <ul class="nav-links">
-                        <li><a href="@{user_list}">회원조회</a></li>
-                        <li><a href="@{notice}">공지사항</a></li>
+                        <li><a href="@{/user_list}">모니터링</a></li>
+                        <li><a href="@{/notice}">공지사항</a></li>
                     </ul>
                 </div>
             </div>
         </nav>
 
         <div>
-            공지사항 페이지
+            <table class="table">
+                <thead>
+                    <th scope="col">번호</th>
+                    <th scope="col">작성자</th>
+                    <th scope="col">내용</th>
+                    <th scope="col">시간</th>
+                </thead>
+                <tbody>
+                    <tr th:each="notice : ${notices}">
+                        <td th:text="${notice.id}">1</td>
+                        <td th:text="${notice.writer}">관리자</td>
+                        <td th:text="${notice.content}">공지내용</td>
+                        <td th:text="${notice.time}">2026-11-30</td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
-        <form action="@{notice_create}">
+        <form action="@{/notice_create}">
             <button type="submit">등록하기</button>
         </form>
     </body>

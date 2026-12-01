@@ -12,17 +12,17 @@
                 
                 <div class="menu">
                     <ul class="nav-links">
-                        <li><a href="@{user_list}">회원조회</a></li>
-                        <li><a href="@{notice}">공지사항</a></li>
+                        <li><a href="@{/user_list}">모니터링</a></li>
+                        <li><a href="@{/notice}">공지사항</a></li>
                     </ul>
                 </div>
             </div>
         </nav>
 
         <div>
-            <form action="./create/">
+            <form action="@{/notice}">
                 <label for="title">제목</label>
-                <input type="text">
+                <input type="text" id="title" name="title">
                 <br>
                 <label for="content">내용</label>
                 <textarea name="content" id="content">내용을 입력하시오</textarea>

@@ -2,24 +2,19 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="ko">
     <head>
         <title>캘린더</title>
-        <link rel="stylesheet" href="@{/style.css}"/>
+        <link rel="stylesheet" th:href="@{/style.css}"/>
         <meta charset="UTF-8"/>
     </head>
     <body>
         <nav>
             <div class="nav-bar">
-                <span class="logo">메뉴</span>
-                
                 <div class="menu">
                     <ul class="nav-links">
                         <li>가계부</li>
-                        <ul>
-                            <li><a href="@{asset}">총 자산 확인하기</a></li>
-                            <li><a href="@{category}">카테고리 별 사용내역</a></li>
-                            <li><a href="@{calculator}">고정지출 비율 계산기</a></li>
-                        </ul>
-                    
-                        <li><a href="@{my_info}">내 정보</a></li>
+                        <li><a href="@{/asset}">총 자산 확인하기</a></li><br>
+                        <li><a href="@{/category}">카테고리 별 사용내역</a></li><br>
+                        <li><a href="@{/calculator}">고정지출 비율 계산기</a></li><br>
+                        <li><a href="@{/my_info}">내 정보</a></li>
                     </ul>
                 </div>
             </div>
@@ -38,6 +33,6 @@
                 </div>
             </div>
         </div>
-        <script th:src="@{calender.js}"></script>
+        <script th:src="@{/calender.js}"></script>
     </body>
 </html>
