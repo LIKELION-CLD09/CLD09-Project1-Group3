@@ -1,51 +1,58 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"  lang="ko">
-    <head>
-        <title>카테고리 별 사용내역</title>
-        <link rel="stylesheet" th:href="@{/style.css}">
-        <meta charset="UTF-8"/>
-    </head>
-    <body>
-        <nav>
-            <div class="nav-bar">
-                <span class="logo">메뉴</span>
-                
-                <div class="menu">
-                    <ul class="nav-links">
-                        <li>가계부</li>
-                        <ul>
-                            <li><a th:href="@{/asset}">총 자산 확인하기</a></li>
-                            <li><a th:href="@{/category}">카테고리 별 사용내역</a></li>
-                            <li><a th:href="@{/calculator}">고정지출 비율 계산기</a></li>
-                        </ul>
-                    
-                        <li><a th:href="@{/my_info}">내 정보</a></li>
-                    </ul>
-                </div>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>카테고리별 사용내역</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}" href="../static/css/app.css">
+    <script defer th:src="@{/js/category.js}" src="../static/js/category.js"></script>
+</head>
+<body class="layout">
+    <nav class="sidebar">
+        <div class="menu">
+            <a class="menu-title on" th:href="@{/home}" href="home.html">가계부</a>
+            <div class="submenu">
+                <a th:href="@{/asset}" href="asset.html">총 자산 확인하기</a>
+                <a class="on" th:href="@{/category}" href="category.html">카테고리별 사용내역</a>
+                <a th:href="@{/calculator}" href="calculator.html">월 고정지출 비율 계산기</a>
+                <a th:href="@{/transfer}" href="transfer.html">송금</a>
             </div>
-        </nav>
-        
-        <select name="categories" id="category-select">
-            <option value="food">음식</option>
-            <option value="food">여가</option>
-            <option value="food">공부</option>
-        </select>
-        <br>
-        <table>
-            <thead>
-                <th>
-                    <tr>언제</tr>
-                    <tr>어디서</tr>
-                    <tr>무엇을</tr>
-                </th>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>언제1</td>
-                    <td>어디서1</td>
-                    <td>무엇을1</td>
-                </tr>
-            </tbody>
-        </table>
-    </body>
+        </div>
+        <div class="menu">
+            <a class="menu-title" th:href="@{/mypage/view}" href="mypage-view.html">내 정보</a>
+            <div class="submenu">
+                <a th:href="@{/mypage/view}" href="mypage-view.html">내 정보 조회</a>
+                <a th:href="@{/mypage/edit}" href="mypage-edit.html">내 정보 수정</a>
+            </div>
+        </div>
+        <form class="logout" th:action="@{/logout}" method="post">
+            <button type="submit">로그아웃</button>
+        </form>
+    </nav>
+    <main class="content">
+        <section class="panel">
+            <h1>카테고리별 사용내역</h1>
+            <div class="chips">
+                <button hidden type="button" th:each="c, s : ${categories}" th:attr="hidden=null,data-category=${c.categoryId}" th:text="${c.categoryName}" th:classappend="${s.first} ? 'on'"></button>
+                <button type="button" class="on" data-category="food" th:remove="all">음식</button>
+                <button type="button" data-category="leisure" th:remove="all">여가</button>
+                <button type="button" data-category="study" th:remove="all">공부</button>
+            </div>
+            <table>
+                <thead><tr><th>날짜</th><th>내용</th><th>금액</th></tr></thead>
+                <tbody class="rows">
+                    <tr hidden th:each="t : ${transactions}" th:attr="hidden=null,data-category=${t.categoryId}">
+                        <td th:text="${#temporals.format(t.transactionAt, 'yyyy-MM-dd')}"></td>
+                        <td th:text="${t.memo}"></td>
+                        <td th:text="${t.amountText()} + '원'"></td>
+                    </tr>
+                    <tr data-category="food" th:remove="all"><td>2026-11-30</td><td>점심 식사</td><td>9,000원</td></tr>
+                    <tr data-category="leisure" th:remove="all"><td>2026-11-28</td><td>영화</td><td>15,000원</td></tr>
+                    <tr data-category="study" th:remove="all"><td>2026-11-27</td><td>도서 구입</td><td>22,000원</td></tr>
+                </tbody>
+            </table>
+            <p class="empty-msg" hidden>해당 카테고리의 사용내역이 없습니다.</p>
+        </section>
+    </main>
+</body>
 </html>
