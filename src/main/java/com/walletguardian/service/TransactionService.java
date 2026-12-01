@@ -2,7 +2,7 @@ package com.walletguardian.service;
 
 import com.walletguardian.common.MemberDataNotFoundException;
 import com.walletguardian.domain.Transaction;
-import com.walletguardian.domain.TransactionType;
+import com.walletguardian.common.TransactionType;
 import com.walletguardian.dto.CategoryOption;
 import com.walletguardian.dto.TransactionView;
 import com.walletguardian.repository.CategoryRepository;

@@ -1,9 +1,10 @@
 package com.walletguardian.repository;
 
 import com.walletguardian.domain.Transaction;
-import com.walletguardian.domain.TransactionType;
+import com.walletguardian.common.TransactionType;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Slice;
+import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.Repository;
@@ -12,18 +13,18 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
-public interface TransactionRepository extends Repository<Transaction, Long> {
+public interface TransactionRepository extends JpaRepository<Transaction, Long> {
     boolean existsByCategoryId(Long categoryId);
 
     @Query("""
         select t from Transaction t join fetch t.account a
-        where t.transactionId = :id and a.userId = :userId
+        where t.transactionId = :id and a.user.userId = :userId
         """)
     Optional<Transaction> findOwned(@Param("id") Long id, @Param("userId") Long userId);
 
     @Query("""
         select t from Transaction t join fetch t.account a
-        where a.userId = :userId
+        where a.user.userId = :userId
           and t.transactionAt >= :start and t.transactionAt < :end
           and (:accountId is null or a.accountId = :accountId)
           and (:categoryId is null or t.categoryId = :categoryId)
@@ -38,7 +39,7 @@ public interface TransactionRepository extends Repository<Transaction, Long> {
 
     @Query("""
         select t from Transaction t join fetch t.account a
-        where a.userId = :userId
+        where a.user.userId = :userId
           and t.transactionAt >= :start and t.transactionAt < :end
         order by t.transactionAt, t.transactionId
         """)
@@ -50,7 +51,7 @@ public interface TransactionRepository extends Repository<Transaction, Long> {
     @Query("""
         update Transaction t set t.categoryId = :categoryId
         where t.transactionId = :id
-          and t.account.accountId in (select a.accountId from Account a where a.userId = :userId)
+          and t.account.accountId in (select a.accountId from Account a where a.user.userId = :userId)
         """)
     int updateOwnedCategory(@Param("id") Long id, @Param("userId") Long userId,
                             @Param("categoryId") Long categoryId);
@@ -59,12 +60,8 @@ public interface TransactionRepository extends Repository<Transaction, Long> {
     @Query("""
         update Transaction t set t.memo = :memo
         where t.transactionId = :id
-          and t.account.accountId in (select a.accountId from Account a where a.userId = :userId)
+          and t.account.accountId in (select a.accountId from Account a where a.user.userId = :userId)
         """)
     int updateOwnedMemo(@Param("id") Long id, @Param("userId") Long userId,
                         @Param("memo") String memo);
-}
-
-
-public interface TransactionRepository extends JpaRepository<Transaction, Long> {
 }

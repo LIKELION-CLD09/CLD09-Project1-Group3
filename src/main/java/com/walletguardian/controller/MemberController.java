@@ -1,7 +1,7 @@
 package com.walletguardian.controller;
 
-import com.walletguardian.dto.AuthenticatedMember;
-import com.walletguardian.domain.TransactionType;
+import com.walletguardian.security.CustomUserDetails;
+import com.walletguardian.common.TransactionType;
 import com.walletguardian.service.CalendarService;
 import com.walletguardian.service.TransactionService;
 import lombok.RequiredArgsConstructor;
@@ -37,7 +37,7 @@ public class MemberController {
         model.addAttribute("month", selected);
         model.addAttribute("days", calendar.findMonth(userId, selected));
         model.addAttribute("offset", selected.atDay(1).getDayOfWeek().getValue() - 1);
-        return "member/calendar";
+        return "calender";
     }
 
     @GetMapping("/transactions")
@@ -87,12 +87,12 @@ public class MemberController {
 
     private Long memberId(Authentication authentication) {
         if (authentication == null || !authentication.isAuthenticated()
-                || !(authentication.getPrincipal() instanceof AuthenticatedMember member)
-                || member.userId() == null || member.userId() <= 0) {
+                || !(authentication.getPrincipal() instanceof CustomUserDetails member)
+                || member.getUser().getUserId() == null || member.getUser().getUserId() <= 0) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED,
                     "인증된 회원 ID 연동이 필요합니다. 임시 회원으로 접근할 수 없습니다.");
         }
-        return member.userId();
+        return member.getUser().getUserId();
     }
 }
 

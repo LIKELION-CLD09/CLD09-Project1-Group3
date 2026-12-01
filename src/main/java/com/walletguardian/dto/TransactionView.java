@@ -1,7 +1,7 @@
 package com.walletguardian.dto;
 
 import com.walletguardian.domain.Transaction;
-import com.walletguardian.domain.TransactionType;
+import com.walletguardian.common.TransactionType;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import lombok.AllArgsConstructor;
@@ -23,13 +23,13 @@ public class TransactionView {
     public static TransactionView from(Transaction transaction) {
         return new TransactionView(transaction.getTransactionId(),
                 transaction.getAccount().getAccountId(), transaction.getCategoryId(),
-                transaction.getTransferId(), transaction.getTransactionType(),
+                (transaction.getTransfer() == null ? null : transaction.getTransfer().getTransferId()), transaction.getTransactionType(),
                 transaction.getAmount(), transaction.getMemo(),
-                transaction.getTransactionAt(), transaction.isFixed());
+                transaction.getTransactionAt(), Boolean.TRUE.equals(transaction.getIsFixed()));
     }
 
     public String amountText() {
-        // 기존 소수 금액은 반올림
+        // 불필요한 소수점만 제거하며 금액을 반올림하지 않는다.
         return amount.stripTrailingZeros().toPlainString();
     }
 

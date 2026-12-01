@@ -6,7 +6,6 @@ build/
 !**/src/test/**/build/
 /docs/
 test/
-application-local-preview-login.yaml
 
 ### STS ###
 .apt_generated

@@ -1,7 +1,7 @@
 package com.walletguardian.repository;
 
 import com.walletguardian.domain.Category;
-import com.walletguardian.domain.TransactionType;
+import com.walletguardian.common.TransactionType;
 import org.springframework.data.jpa.repository.Lock;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;

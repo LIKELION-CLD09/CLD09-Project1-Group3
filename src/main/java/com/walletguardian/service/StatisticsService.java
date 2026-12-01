@@ -1,6 +1,6 @@
 package com.walletguardian.service;
 
-import com.walletguardian.domain.TransactionType;
+import com.walletguardian.common.TransactionType;
 import com.walletguardian.dto.StatisticsView;
 import com.walletguardian.repository.TransactionRepository;
 import lombok.RequiredArgsConstructor;
@@ -26,7 +26,7 @@ public class StatisticsService {
                 selected.plusMonths(1).atDay(1).atStartOfDay())) {
             if (transaction.getTransactionType() != TransactionType.EXPENSE) continue;
             expense = expense.add(transaction.getAmount());
-            if (transaction.isFixed()) fixed = fixed.add(transaction.getAmount());
+            if (Boolean.TRUE.equals(transaction.getIsFixed())) fixed = fixed.add(transaction.getAmount());
         }
         int ratio = expense.signum() == 0 ? 0
                 : fixed.multiply(BigDecimal.valueOf(100)).divide(expense, 0, RoundingMode.HALF_UP).intValueExact();

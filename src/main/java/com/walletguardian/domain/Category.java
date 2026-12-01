@@ -1,6 +1,7 @@
 package com.walletguardian.domain;
 
 import jakarta.persistence.*;
+import com.walletguardian.common.TransactionType;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
