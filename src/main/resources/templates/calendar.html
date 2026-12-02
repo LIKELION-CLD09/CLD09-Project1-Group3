@@ -8,6 +8,7 @@
     <script defer th:src="@{/js/calender.js}" src="../static/js/calender.js"></script>
 </head>
 <body class="layout">
+    <th:block th:replace="~{fragments/alerts :: alert}"></th:block>
     <nav class="sidebar">
         <div class="menu">
             <a class="menu-title on" th:href="@{/home}" href="home.html">가계부</a>

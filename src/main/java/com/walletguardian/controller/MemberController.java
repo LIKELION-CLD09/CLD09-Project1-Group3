@@ -4,6 +4,7 @@ import com.walletguardian.security.CustomUserDetails;
 import com.walletguardian.common.TransactionType;
 import com.walletguardian.service.CalendarService;
 import com.walletguardian.service.CategoryService;
+import com.walletguardian.service.AccountService;
 import com.walletguardian.service.TransactionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -24,6 +25,7 @@ public class MemberController {
     private final TransactionService transactions;
     private final CalendarService calendar;
     private final CategoryService categoryService;
+    private final AccountService accounts;
 
     @GetMapping
     public String home() {
@@ -60,7 +62,16 @@ public class MemberController {
         model.addAttribute("categoryId", categoryId);
         model.addAttribute("type", type);
         model.addAttribute("types", TransactionType.values());
-        model.addAttribute("categories", categoryService.findCategories(userId, null));
+        var categoryList = categoryService.findCategories(userId, null);
+        model.addAttribute("categories", categoryList);
+        model.addAttribute("categoryNames", categoryList.stream().collect(java.util.stream.Collectors.toMap(
+                com.walletguardian.dto.CategoryView::getCategoryId, com.walletguardian.dto.CategoryView::getCategoryName)));
+        var accountOptions = new java.util.ArrayList<>(accounts.findAccounts(userId));
+        // 해제 계좌의 과거 거래 링크로 들어와도 선택된 본인 계좌를 유지한다.
+        if (accountId != null && accountOptions.stream().noneMatch(account -> accountId.equals(account.getAccountId()))) {
+            accountOptions.add(accounts.findAccount(userId, accountId));
+        }
+        model.addAttribute("accountOptions", accountOptions);
         return "category";
     }
 

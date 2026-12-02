@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<body>
+<th:block th:fragment="alert">
+    <span hidden data-feature-alert th:if="${featureAlert != null or categoryAlert != null}"
+          th:text="${featureAlert != null ? featureAlert : categoryAlert}"></span>
+    <script defer th:src="@{/js/feature-alert.js}"></script>
+</th:block>
+</body>
+</html>
