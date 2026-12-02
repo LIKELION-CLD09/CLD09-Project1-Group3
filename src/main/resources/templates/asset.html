@@ -5,8 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>총 자산 확인</title>
     <link rel="stylesheet" th:href="@{/css/app.css}" href="../static/css/app.css">
+    <link rel="stylesheet" th:href="@{/css/feature-forms.css}" href="../static/css/feature-forms.css">
 </head>
 <body class="layout">
+    <th:block th:replace="~{fragments/alerts :: alert}"></th:block>
     <nav class="sidebar">
         <div class="menu">
             <a class="menu-title on" th:href="@{/home}" href="calendar.html">가계부</a>
@@ -46,9 +48,9 @@
                 </tbody>
             </table>
         </section>
-        <section class="panel" th:if="${selectedAccount != null}" th:with="a=${selectedAccount}">
+        <section class="panel member-feature" th:if="${selectedAccount != null}" th:with="a=${selectedAccount}">
             <h1>계좌 상세</h1>
-            <p><a th:href="@{/asset}">계좌 목록</a></p>
+            <p class="feature-links"><a th:href="@{/asset}">계좌 목록</a></p>
             <dl>
                 <dt>은행</dt><dd th:text="${a.bankName}"></dd>
                 <dt>계좌번호</dt><dd th:text="${a.accountNumber}"></dd>
@@ -56,8 +58,8 @@
                 <dt>잔액</dt><dd th:text="|${a.balanceText()}원|"></dd>
                 <dt>상태</dt><dd th:text="${a.status.displayName}"></dd>
             </dl>
-            <p><a th:href="@{/member/transactions(accountId=${a.accountId})}">이 계좌의 거래 내역</a></p>
-            <form class="stack" th:if="${a.editable()}" method="post" th:action="@{/member/accounts/{id}/name(id=${a.accountId})}">
+            <p class="feature-links"><a th:href="@{/member/transactions(accountId=${a.accountId})}">이 계좌의 거래 내역</a></p>
+            <form class="stack feature-form" th:if="${a.editable()}" method="post" th:action="@{/member/accounts/{id}/name(id=${a.accountId})}">
                 <label>별칭 <input name="accountName" th:value="${a.accountName}"></label>
                 <button type="submit">별칭 저장</button>
             </form>

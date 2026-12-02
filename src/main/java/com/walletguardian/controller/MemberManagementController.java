@@ -20,7 +20,6 @@ import java.time.YearMonth;
 public class MemberManagementController {
     private final AccountService accounts;
     private final CategoryService categories;
-    private final StatisticsService statistics;
 
     @GetMapping("/accounts")
     public String accounts(Authentication authentication, Model model) {
@@ -63,23 +62,35 @@ public class MemberManagementController {
     @PostMapping("/categories")
     public String createCategory(Authentication authentication, @RequestParam String categoryName,
             @RequestParam TransactionType transactionType, RedirectAttributes redirect) {
-        categories.create(memberId(authentication), categoryName, transactionType);
-        redirect.addFlashAttribute("message", "카테고리를 등록했습니다.");
+        Long userId = memberId(authentication);
+        categoryResult(() -> categories.create(userId, categoryName, transactionType), "카테고리를 등록했습니다.", redirect);
         return "redirect:/member/categories";
     }
 
     @PostMapping("/categories/{id}/delete")
     public String deleteCategory(Authentication authentication, @PathVariable Long id, RedirectAttributes redirect) {
-        categories.delete(memberId(authentication), id);
-        redirect.addFlashAttribute("message", "카테고리를 삭제했습니다.");
+        Long userId = memberId(authentication);
+        categoryResult(() -> categories.delete(userId, id), "카테고리를 삭제했습니다.", redirect);
         return "redirect:/member/categories";
     }
 
     @GetMapping("/statistics")
-    public String statistics(Authentication authentication,
-            @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM") YearMonth month, Model model) {
-        model.addAttribute("statistics", statistics.findMonth(memberId(authentication), month));
+    public String statistics(Authentication authentication) {
+        memberId(authentication);
         return "calculator";
+    }
+
+    // 폼 처리 실패는 일회성 메시지로 전달하고 관리 화면으로 돌아간다.
+    private void categoryResult(Runnable operation, String successMessage, RedirectAttributes redirect) {
+        try {
+            operation.run();
+            redirect.addFlashAttribute("message", successMessage);
+        } catch (com.walletguardian.common.MemberOperationConflictException
+                 | com.walletguardian.common.MemberDataNotFoundException | IllegalArgumentException exception) {
+            redirect.addFlashAttribute("categoryAlert", exception.getMessage());
+        } catch (org.springframework.dao.DataIntegrityViolationException exception) {
+            redirect.addFlashAttribute("categoryAlert", "데이터가 변경되어 처리할 수 없습니다. 다시 확인해 주세요.");
+        }
     }
 
     private Long memberId(Authentication authentication) {

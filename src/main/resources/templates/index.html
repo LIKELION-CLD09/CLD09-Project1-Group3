@@ -7,6 +7,7 @@
     <link rel="stylesheet" th:href="@{/css/app.css}" href="../static/css/app.css">
 </head>
 <body class="auth">
+    <th:block th:replace="~{fragments/alerts :: alert}"></th:block>
     <p hidden class="notice-msg" th:if="${message}" th:text="${message}" th:attr="hidden=null"></p>
     <p hidden class="error-msg" th:if="${error}" th:text="${error}" th:attr="hidden=null"></p>
     <p class="error-msg" th:if="${param.error}" hidden th:attr="hidden=null">아이디 또는 비밀번호를 확인해 주세요.</p>

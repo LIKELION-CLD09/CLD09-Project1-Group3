@@ -17,9 +17,9 @@ import com.walletguardian.common.TransactionType;
 @RequiredArgsConstructor
 public class HomeController {
     private final CalendarService calendar;
-    private final StatisticsService statistics;
     private final CategoryService categories;
     private final TransactionService transactions;
+    private final AccountService accounts;
 
     @GetMapping({"/home", "/calender", "/calendar"})
     public String home(Authentication authentication,
@@ -32,9 +32,8 @@ public class HomeController {
     }
 
     @GetMapping("/calculator")
-    public String statistics(Authentication authentication,
-            @RequestParam(required = false) @DateTimeFormat(pattern = "yyyy-MM") YearMonth month, Model model) {
-        model.addAttribute("statistics", statistics.findMonth(memberId(authentication), month));
+    public String statistics(Authentication authentication) {
+        memberId(authentication);
         return "calculator";
     }
 
@@ -45,7 +44,11 @@ public class HomeController {
             @RequestParam(defaultValue = "0") int page, Model model) {
         Long userId = memberId(authentication);
         YearMonth selected = month == null ? YearMonth.now(TransactionService.SERVICE_ZONE) : month;
-        model.addAttribute("categories", categories.findCategories(userId, null));
+        var categoryList = categories.findCategories(userId, null);
+        model.addAttribute("categories", categoryList);
+        model.addAttribute("categoryNames", categoryList.stream().collect(java.util.stream.Collectors.toMap(
+                com.walletguardian.dto.CategoryView::getCategoryId, com.walletguardian.dto.CategoryView::getCategoryName)));
+        model.addAttribute("accountOptions", accounts.findAccounts(userId));
         model.addAttribute("month", selected);
         model.addAttribute("categoryId", categoryId);
         model.addAttribute("types", TransactionType.values());

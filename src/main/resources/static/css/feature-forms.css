@@ -1,0 +1,71 @@
+/* 담당 기능에만 적용: 팀 app.css의 색상과 패널·버튼 형태를 유지한다. */
+.member-feature { min-width: 0; }
+.member-feature > p { line-height: 1.6; }
+.member-feature a { color: #222; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.member-feature .feature-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 20px 0;
+    padding: 20px;
+    background: #fafafa;
+    border: 1px solid #eee;
+    border-radius: 16px;
+}
+.member-feature .feature-form label {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+.member-feature .feature-form input,
+.member-feature .feature-form select,
+.member-feature .feature-form textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #fff;
+    color: #222;
+    font: inherit;
+    font-weight: 400;
+}
+.member-feature .feature-form textarea { min-height: 120px; resize: vertical; }
+.member-feature .feature-form > button { align-self: flex-end; }
+.member-feature .feature-search { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.member-feature .feature-search label { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.member-feature .feature-search > button { grid-column: 1 / -1; justify-self: end; }
+.member-feature .feature-links,
+.member-feature .feature-pagination { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 20px 0; }
+.member-feature .feature-links a,
+.member-feature .feature-pagination a {
+    display: inline-flex;
+    justify-content: center;
+    padding: 10px 18px;
+    border-radius: 20px;
+    background: #eee;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+}
+.member-feature .feature-pagination { justify-content: center; }
+.member-feature .feature-pagination span { padding: 8px 14px; border-radius: 20px; background: #f7cd46; font-weight: 700; }
+.member-feature .feature-table { max-width: 100%; overflow-x: auto; margin: 20px 0; }
+.member-feature table th { background: #fff8dc; white-space: nowrap; }
+.member-feature table td { overflow-wrap: anywhere; }
+.member-feature table form { margin: 0; }
+.member-feature .feature-delete { color: #b73928; padding: 8px 16px; white-space: nowrap; }
+.member-feature dl { grid-template-columns: 120px minmax(0, 1fr); gap: 14px 16px; font-size: 16px; }
+.member-feature dt { color: #666; font-weight: 700; }
+.member-feature dd { min-width: 0; overflow-wrap: anywhere; }
+.member-feature :is(input, select, textarea, button, a):focus-visible { outline: 3px solid #e8503a; outline-offset: 3px; }
+@media (max-width: 720px) {
+    .member-feature { padding: 20px; }
+    .member-feature .feature-search { grid-template-columns: minmax(0, 1fr); }
+    .member-feature .feature-form { padding: 16px; }
+    .member-feature .feature-form label { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+    .member-feature dl { grid-template-columns: 90px minmax(0, 1fr); }
+}
