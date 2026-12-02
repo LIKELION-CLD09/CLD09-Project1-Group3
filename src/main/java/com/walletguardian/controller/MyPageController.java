@@ -24,11 +24,11 @@ public class MyPageController {
     private final AccountService accountService;
 
     @GetMapping({"/my_info", "/mypage/view", "/mypage/edit"})
-    public String myInfoPage(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+    public String myInfoPage(@AuthenticationPrincipal CustomUserDetails userDetails, Model model, HttpServletRequest request) {
         Long userId = userDetails.getUser().getUserId();
         model.addAttribute("user", userService.getUser(userId));
         model.addAttribute("accounts", accountService.findAccounts(userId));
-        return "my_info";
+        return request.getRequestURI().endsWith("/edit") ? "mypage-edit" : "mypage-view";
     }
 
     @PostMapping({"/my_info/edit", "/mypage/edit"})
@@ -75,6 +75,6 @@ public class MyPageController {
                  | com.walletguardian.common.MemberDataNotFoundException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
-        return "redirect:/my_info";
+        return "redirect:/mypage/edit";
     }
 }

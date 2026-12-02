@@ -1,16 +1,10 @@
-const buttons = document.querySelectorAll(".chips button");
-const rows = document.querySelectorAll(".rows tr");
-const empty = document.querySelector(".empty-msg");
-
-function select(button) {
-    let shown = 0;
-    buttons.forEach(b => b.classList.toggle("on", b === button));
-    rows.forEach(row => {
-        row.hidden = !button || row.dataset.category !== button.dataset.category;
-        if (!row.hidden) shown++;
+// 현재 페이지의 일부 행만 숨기는 대신 회원·월·카테고리 조건으로 서버에 재조회한다.
+document.querySelectorAll(".chips button").forEach(button => {
+    button.addEventListener("click", () => {
+        const url = new URL(window.location.href);
+        if (button.dataset.category) url.searchParams.set("categoryId", button.dataset.category);
+        else url.searchParams.delete("categoryId");
+        url.searchParams.delete("page");
+        window.location.assign(url.toString());
     });
-    empty.hidden = shown > 0;
-}
-
-buttons.forEach(b => b.addEventListener("click", () => select(b)));
-select([...buttons].find(b => !b.hidden));
+});

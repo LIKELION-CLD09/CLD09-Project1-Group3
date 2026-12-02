@@ -37,7 +37,7 @@
                 <dt>닉네임</dt><dd th:text="${user.nickname}">홍길동</dd>
                 <dt>계좌번호</dt>
                 <dd>
-                    <p hidden th:each="a : ${accounts}" th:text="|${a.bankName} ${a.accountNumber}|" th:attr="hidden=null"></p>
+                    <p hidden th:each="a : ${accounts}" th:attr="hidden=null"><a th:href="@{/member/accounts/{id}(id=${a.accountId})}" th:text="|${a.bankName} ${a.accountNumber}|"></a></p>
                     <p th:remove="all">예시은행 000-0000-0000</p>
                     <p th:if="${#lists.isEmpty(accounts)}" hidden th:attr="hidden=null">등록된 계좌가 없습니다.</p>
                 </dd>

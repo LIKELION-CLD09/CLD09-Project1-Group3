@@ -41,11 +41,13 @@
             <ul class="day-data" hidden>
                 <li hidden th:each="d : ${days}" th:attr="hidden=null,data-date=${d.date},data-income=${d.incomeText()},data-expense=${d.expenseText()}"></li>
             </ul>
+            <p><a th:href="@{/member/transactions(month=${month})}">거래 내역 조회·수정</a></p>
             <div class="popup" hidden>
                 <button type="button" class="close" aria-label="닫기">×</button>
                 <h2 class="popup-date"></h2>
                 <p>수입 <strong class="popup-income"></strong></p>
                 <p>지출 <strong class="popup-expense"></strong></p>
+                <a class="popup-transactions" th:href="@{/member/transactions}">이 날짜의 거래 내역</a>
             </div>
         </section>
     </main>
