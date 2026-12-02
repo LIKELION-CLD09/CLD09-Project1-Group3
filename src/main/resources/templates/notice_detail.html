@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <title>공지사항 상세</title>
+    <link rel="stylesheet" th:href="@{/style.css}" href="../static/css/style.css">
+    <link rel="stylesheet" th:href="@{/css/notice.css}" href="../static/css/notice.css">
+    <meta charset="UTF-8"/>
+</head>
+<body class="notice-page">
+<nav>
+    <div class="nav-bar">
+        <span class="logo">메뉴</span>
+
+        <div class="menu">
+            <ul class="nav-links">
+                <li><a th:href="@{/monitoring}" href="monitoring.html">모니터링</a></li>
+                <li><a th:href="@{/user_list}">회원조회</a></li>
+                <li><a th:href="@{/notice}">공지사항</a></li>
+                <li>
+                    <form th:action="@{/logout}" method="post" class="nav-logout-form">
+                        <a href="#" onclick="this.closest('form').submit(); return false;">로그아웃</a>
+                    </form>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="notice-card">
+    <h2 th:text="${notice.title}">공지 제목</h2>
+    <p>
+        작성자: <span th:text="${notice.writer}"></span> |
+        작성시간: <span th:text="${notice.createdAt}"></span>
+    </p>
+    <hr>
+    <div th:text="${notice.content}">공지 본문</div>
+
+    <div class="notice-actions">
+        <a th:href="@{/admin/notices/{noticeId}/edit(noticeId=${notice.noticeId})}"
+           class="notice-button">수정</a>
+
+        <form th:action="@{/admin/notices/{noticeId}/delete(noticeId=${notice.noticeId})}"
+              method="post"
+              onsubmit="return confirm('이 공지사항을 삭제하시겠습니까?');"
+              style="display: inline;">
+            <button type="submit" class="notice-button">삭제</button>
+        </form>
+
+        <a th:href="@{/notice}" class="notice-button">목록</a>
+    </div>
+</div>
+</body>
+</html>

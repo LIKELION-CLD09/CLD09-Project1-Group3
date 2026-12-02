@@ -3,9 +3,10 @@
 <head>
     <title>입출금 모니터링</title>
     <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
     <meta charset="UTF-8"/>
 </head>
-<body>
+<body class="admin-page">
 <nav>
     <div class="nav-bar">
         <span class="logo">메뉴</span>
@@ -15,36 +16,41 @@
                 <li><a th:href="@{/monitoring}">모니터링</a></li>
                 <li><a th:href="@{/user_list}">회원조회</a></li>
                 <li><a th:href="@{/notice}">공지사항</a></li>
+                <li>
+                    <form th:action="@{/logout}" method="post" class="nav-logout-form">
+                        <a href="#" onclick="this.closest('form').submit(); return false;">로그아웃</a>
+                    </form>
+                </li>
             </ul>
         </div>
     </div>
 </nav>
 
-<div>
-    <form th:action="@{/monitoring}" method="get">
-        <label for="userId">회원번호</label>
-        <input type="number" id="userId"
-               name="userId" th:value="${userId}" min="1">
+<div class="admin-card">
+    <form class="admin-search" th:action="@{/monitoring}" method="get">
+        <label for="loginId">회원 ID</label>
+        <input type="text" id="loginId"
+               name="loginId" th:value="${loginId}">
 
         <label for="date">거래 날짜</label>
         <input type="date" id="date"
                name="date" th:value="${date}">
 
-        <button type="submit">검색</button>
+        <button type="submit" class="admin-button">검색</button>
     </form>
 </div>
 
-<div>
-    <p>입출금 모니터링</p>
+<div class="admin-card">
+    <h1 class="admin-title">입출금 모니터링</h1>
 
-    <table class="table">
+    <table class="table admin-table">
         <thead>
         <tr>
             <th scope="col">거래번호</th>
             <th scope="col">보내는 사람</th>
             <th scope="col">받는 사람</th>
             <th scope="col">거래 유형</th>
-            <th scope="col">금액</th>
+            <th scope="col" class="amount">금액</th>
             <th scope="col">시간</th>
         </tr>
         </thead>
@@ -55,7 +61,7 @@
             <td th:text="${transaction.sender}"></td>
             <td th:text="${transaction.getter}"></td>
             <td th:text="${transaction.transactionType}"></td>
-            <td th:text="${transaction.amount}"></td>
+            <td class="amount" th:text="${transaction.amount}"></td>
             <td th:text="${transaction.transactionAt}"></td>
         </tr>
 
@@ -65,16 +71,16 @@
         </tbody>
     </table>
 
-    <div>
+    <div class="admin-pagination">
         <a th:if="${transactions.hasPrevious()}"
-           th:href="@{/monitoring(page=${transactions.number - 1},size=${transactions.size},userId=${userId},date=${date})}">
+           th:href="@{/monitoring(page=${transactions.number - 1},size=${transactions.size},loginId=${loginId},date=${date})}">
             이전
         </a>
 
         <span th:text="${transactions.number + 1}"></span>
 
         <a th:if="${transactions.hasNext()}"
-           th:href="@{/monitoring(page=${transactions.number + 1},size=${transactions.size},userId=${userId},date=${date})}">
+           th:href="@{/monitoring(page=${transactions.number + 1},size=${transactions.size},loginId=${loginId},date=${date})}">
             다음
         </a>
     </div>

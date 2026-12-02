@@ -20,10 +20,9 @@ import java.time.LocalDateTime;
 public class AdminTransactionService {
 
     private final AdminTransactionRepository adminTransactionRepository;
-    private final AdminUserService adminUserService;
 
     // 입출금 내역 조회 및 검색
-    public Page<AdminTransactionResponse> findAll(Long userId, LocalDate date, int page, int size) {
+    public Page<AdminTransactionResponse> findAll(String loginId, LocalDate date, int page, int size) {
 
         // 페이지 유효성 검증
         if (page < 0 || size < 1) {
@@ -32,9 +31,13 @@ public class AdminTransactionService {
                     "잘못된 페이지 요청입니다.");
         }
 
-        // 조회할 회원의 존재 여부 확인
-        if (userId != null) {
-            adminUserService.findById(userId);
+        // 로그인 아이디 검색 조건 설정
+        if (loginId != null) {
+            loginId = loginId.trim();
+
+            if (loginId.isEmpty()) {
+                loginId = null;
+            }
         }
 
         // 날짜별 조회 범위 설정
@@ -47,7 +50,7 @@ public class AdminTransactionService {
         }
 
         return adminTransactionRepository.findTransactions(
-                userId,
+                loginId,
                 startAt,
                 endAt,
                 PageRequest.of(page, size)

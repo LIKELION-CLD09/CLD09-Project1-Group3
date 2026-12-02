@@ -11,7 +11,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 public interface AdminTransactionRepository extends JpaRepository<Transaction, Long> {
-    // 회원별 입출금 내역 조회
+    // 회원 ID별 입출금 내역 조회
     @Query(
             value = """
                     SELECT
@@ -38,7 +38,7 @@ public interface AdminTransactionRepository extends JpaRepository<Transaction, L
                     LEFT JOIN accounts ta ON tr.to_account_id = ta.account_id
                     LEFT JOIN users s ON fa.user_id = s.user_id
                     LEFT JOIN users r ON ta.user_id = r.user_id
-                    WHERE (:userId IS NULL OR a.user_id = :userId)
+                    WHERE (:loginId IS NULL OR u.login_id = :loginId)
                     AND (:startAt IS NULL OR t.transaction_at >= :startAt)
                     AND (:endAt IS NULL OR t.transaction_at < :endAt)
                     ORDER BY t.transaction_at DESC, t.transaction_id DESC
@@ -47,14 +47,15 @@ public interface AdminTransactionRepository extends JpaRepository<Transaction, L
                     SELECT COUNT(*)
                     FROM transactions t
                     JOIN accounts a ON t.account_id = a.account_id
-                    WHERE (:userId IS NULL OR a.user_id = :userId)
+                    JOIN users u ON a.user_id = u.user_id
+                    WHERE (:loginId IS NULL OR u.login_id = :loginId)
                     AND (:startAt IS NULL OR t.transaction_at >= :startAt)
                     AND (:endAt IS NULL OR t.transaction_at < :endAt)
                     """,
             nativeQuery = true
     )
     Page<TransactionView> findTransactions(
-            @Param("userId") Long userId,
+            @Param("loginId") String loginId,
             @Param("startAt") LocalDateTime startAt,
             @Param("endAt") LocalDateTime endAt,
             Pageable pageable

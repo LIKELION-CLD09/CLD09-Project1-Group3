@@ -16,6 +16,11 @@
                 <li><a th:href="@{/monitoring}">모니터링</a></li>
                 <li><a th:href="@{/user_list}">회원조회</a></li>
                 <li><a th:href="@{/notice}">공지사항</a></li>
+                <li>
+                    <form th:action="@{/logout}" method="post" class="nav-logout-form">
+                        <a href="#" onclick="this.closest('form').submit(); return false;">로그아웃</a>
+                    </form>
+                </li>
             </ul>
         </div>
     </div>
@@ -37,7 +42,10 @@
         <tr th:each="notice : ${notices}">
             <td th:text="${notice.id}"></td>
             <td th:text="${notice.writer}"></td>
-            <td th:text="${notice.title}"></td>
+            <td>
+                <a th:href="@{/admin/notices/{noticeId}(noticeId=${notice.id})}"
+                   th:text="${notice.title}"></a>
+            </td>
             <td th:text="${notice.content}"></td>
             <td th:text="${notice.time}"></td>
         </tr>
