@@ -12,6 +12,8 @@ import lombok.Getter;
 public class TransactionView {
     private final Long transactionId;
     private final Long accountId;
+    private final String accountNumber;
+    private final String accountName;
     private final Long categoryId;
     private final Long transferId;
     private final TransactionType transactionType;
@@ -22,7 +24,8 @@ public class TransactionView {
 
     public static TransactionView from(Transaction transaction) {
         return new TransactionView(transaction.getTransactionId(),
-                transaction.getAccount().getAccountId(), transaction.getCategoryId(),
+                transaction.getAccount().getAccountId(), transaction.getAccount().getAccountNumber(),
+                transaction.getAccount().getAccountName(), transaction.getCategoryId(),
                 (transaction.getTransfer() == null ? null : transaction.getTransfer().getTransferId()), transaction.getTransactionType(),
                 transaction.getAmount(), transaction.getMemo(),
                 transaction.getTransactionAt(), Boolean.TRUE.equals(transaction.getIsFixed()));
