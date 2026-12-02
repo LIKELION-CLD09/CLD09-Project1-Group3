@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>카테고리별 사용내역</title>
+    <title>거래 상세 사용내역</title>
     <link rel="stylesheet" th:href="@{/css/app.css}" href="../static/css/app.css">
     <link rel="stylesheet" th:href="@{/css/feature-forms.css}" href="../static/css/feature-forms.css">
     <script defer th:src="@{/js/category.js}" src="../static/js/category.js"></script>
@@ -15,7 +15,7 @@
             <a class="menu-title on" th:href="@{/home}" href="home.html">가계부</a>
             <div class="submenu">
                 <a th:href="@{/asset}" href="asset.html">총 자산 확인하기</a>
-                <a class="on" th:href="@{/category}" href="category.html">카테고리별 사용내역</a>
+                <a class="on" th:href="@{/category}" href="category.html">거래 상세 사용내역</a>
                 <a th:href="@{/calculator}" href="calculator.html">월 고정지출 비율 계산기</a>
                 <a th:href="@{/transfer}" href="transfer.html">송금</a>
             </div>
@@ -34,7 +34,7 @@
     <main class="content">
         <p class="notice-msg" th:if="${message}" th:text="${message}"></p>
         <section class="panel member-feature" th:if="${result != null}">
-            <h1>카테고리별 사용내역</h1>
+            <h1>거래 상세 사용내역</h1>
             <form class="feature-form feature-search" method="get" th:action="@{/member/transactions}">
                 <label>조회 월 <input type="month" name="month" th:value="${month}" required></label>
                 <input type="hidden" name="categoryId" th:value="${categoryId}">
@@ -59,17 +59,18 @@
                 <button type="button" data-category="study" th:remove="all">공부</button>
             </div>
             <div class="feature-table"><table>
-                <thead><tr><th>날짜</th><th>내용</th><th>카테고리</th><th>금액</th></tr></thead>
+                <thead><tr><th>날짜</th><th>내용</th><th>유형</th><th>카테고리</th><th>금액</th></tr></thead>
                 <tbody class="rows">
                     <tr hidden th:each="t : ${result.content}" th:attr="hidden=null,data-category=${t.categoryId}">
                         <td th:text="${#temporals.format(t.transactionAt, 'yyyy-MM-dd')}"></td>
                         <td><a th:href="@{/member/transactions/{id}(id=${t.transactionId})}" th:text="${#strings.isEmpty(t.memo) ? '상세 보기' : t.memo}"></a></td>
+                        <td th:text="${t.transactionType.displayName}"></td>
                         <td th:text="${t.categoryId == null ? '미분류' : categoryNames.getOrDefault(t.categoryId, '미분류')}"></td>
                         <td th:text="${t.amountText()} + '원'"></td>
                     </tr>
-                    <tr data-category="food" th:remove="all"><td>2026-11-30</td><td>점심 식사</td><td>음식</td><td>9,000원</td></tr>
-                    <tr data-category="leisure" th:remove="all"><td>2026-11-28</td><td>영화</td><td>여가</td><td>15,000원</td></tr>
-                    <tr data-category="study" th:remove="all"><td>2026-11-27</td><td>도서 구입</td><td>공부</td><td>22,000원</td></tr>
+                    <tr data-category="food" th:remove="all"><td>2026-11-30</td><td>점심 식사</td><td>지출</td><td>음식</td><td>9,000원</td></tr>
+                    <tr data-category="leisure" th:remove="all"><td>2026-11-28</td><td>영화</td><td>지출</td><td>여가</td><td>15,000원</td></tr>
+                    <tr data-category="study" th:remove="all"><td>2026-11-27</td><td>도서 구입</td><td>지출</td><td>공부</td><td>22,000원</td></tr>
                 </tbody>
             </table></div>
             <p class="feature-pagination" aria-label="거래 목록 페이지">
@@ -105,7 +106,7 @@
         </section>
         <section class="panel member-feature" th:if="${manageCategories == true}">
             <h1>카테고리 관리</h1>
-            <p class="feature-links"><a th:href="@{/category}">카테고리별 사용내역</a></p>
+            <p class="feature-links"><a th:href="@{/category}">거래 상세 사용내역</a></p>
             <form class="stack feature-form" method="get" th:action="@{/member/categories}">
                 <label>조회 유형 <select name="type"><option value="">전체</option><option value="INCOME" th:selected="${type != null and type.name() == 'INCOME'}">수입</option><option value="EXPENSE" th:selected="${type != null and type.name() == 'EXPENSE'}">지출</option></select></label>
                 <button type="submit">조회</button>
