@@ -4,93 +4,90 @@
     <meta charset="UTF-8"/>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>회원 조회</title>
-    <link rel="stylesheet" th:href="@{/css/app.css}" href="../static/css/app.css">
+    <link rel="stylesheet" th:href="@{/style.css}">
+    <link rel="stylesheet" th:href="@{/css/admin.css}">
 </head>
-<body class="layout">
-<nav class="sidebar">
-    <div class="menu">
-        <a class="menu-title" th:href="@{/monitoring}">관리 메뉴</a>
-        <div class="submenu">
-            <a th:href="@{/monitoring}">모니터링</a>
-            <a class="on" th:href="@{/user_list}">회원조회</a>
-            <a th:href="@{/notice}">공지사항</a>
+<body class="admin-page">
+<nav>
+    <div class="nav-bar">
+        <span class="logo">메뉴</span>
+
+        <div class="menu">
+            <ul class="nav-links">
+                <li><a th:href="@{/monitoring}">모니터링</a></li>
+                <li><a th:href="@{/user_list}">회원조회</a></li>
+                <li><a th:href="@{/notice}">공지사항</a></li>
+            </ul>
         </div>
     </div>
 </nav>
 
-<main class="content">
-    <section class="panel">
-        <h1>회원 조회</h1>
-        <form class="stack" th:action="@{/user_list}" method="get">
-            <label for="keyword">회원 검색
-                <input type="search" id="keyword"
-                       name="keyword" th:value="${keyword}"
-                       placeholder="아이디 또는 닉네임">
-            </label>
+<div class="admin-card">
+    <form class="admin-search" th:action="@{/user_list}" method="get">
+        <label for="keyword">회원 검색</label>
+        <input type="search" id="keyword"
+               name="keyword" th:value="${keyword}"
+               placeholder="아이디 또는 닉네임">
 
-            <label>상태
-                <select name="status">
-                    <option value="">전체 상태</option>
-                    <option value="ACTIVE"
-                            th:selected="${status == 'ACTIVE'}">활성</option>
-                    <option value="DORMANT"
-                            th:selected="${status == 'DORMANT'}">휴면</option>
-                    <option value="DELETED"
-                            th:selected="${status == 'DELETED'}">탈퇴</option>
-                </select>
-            </label>
+        <label for="status">상태</label>
+        <select name="status" id="status">
+            <option value="">전체 상태</option>
+            <option value="ACTIVE"
+                    th:selected="${status == 'ACTIVE'}">활성</option>
+            <option value="DORMANT"
+                    th:selected="${status == 'DORMANT'}">휴면</option>
+            <option value="DELETED"
+                    th:selected="${status == 'DELETED'}">탈퇴</option>
+        </select>
 
-            <div class="buttons">
-                <button type="submit">검색</button>
-            </div>
-        </form>
-    </section>
+        <button type="submit" class="admin-button">검색</button>
+    </form>
+</div>
 
-    <section class="panel">
-        <h2>회원 목록</h2>
+<div class="admin-card">
+    <h1 class="admin-title">회원 목록</h1>
 
-        <table>
-            <thead>
-            <tr>
-                <th scope="col">회원번호</th>
-                <th scope="col">아이디</th>
-                <th scope="col">닉네임</th>
-                <th scope="col">권한</th>
-                <th scope="col">상태</th>
-                <th scope="col">가입일</th>
-            </tr>
-            </thead>
+    <table class="table admin-table">
+        <thead>
+        <tr>
+            <th scope="col">회원번호</th>
+            <th scope="col">아이디</th>
+            <th scope="col">닉네임</th>
+            <th scope="col">권한</th>
+            <th scope="col">상태</th>
+            <th scope="col">가입일</th>
+        </tr>
+        </thead>
 
-            <tbody>
-            <tr th:each="user : ${users.content}">
-                <td th:text="${user.userId}"></td>
-                <td th:text="${user.loginId}"></td>
-                <td th:text="${user.nickname}"></td>
-                <td th:text="${user.role}"></td>
-                <td th:text="${user.status}"></td>
-                <td th:text="${user.createdAt}"></td>
-            </tr>
+        <tbody>
+        <tr th:each="user : ${users.content}">
+            <td th:text="${user.userId}"></td>
+            <td th:text="${user.loginId}"></td>
+            <td th:text="${user.nickname}"></td>
+            <td th:text="${user.role}"></td>
+            <td th:text="${user.status}"></td>
+            <td th:text="${user.createdAt}"></td>
+        </tr>
 
-            <tr th:if="${users.isEmpty()}">
-                <td colspan="6">조회된 회원이 없습니다.</td>
-            </tr>
-            </tbody>
-        </table>
+        <tr th:if="${users.isEmpty()}">
+            <td colspan="6">조회된 회원이 없습니다.</td>
+        </tr>
+        </tbody>
+    </table>
 
-        <div class="buttons" style="margin-top: 16px; justify-content: center; align-items: center;">
-            <a th:if="${users.hasPrevious()}"
-               th:href="@{/user_list(page=${users.number - 1},size=${users.size},keyword=${keyword},status=${status})}">
-                이전
-            </a>
+    <div class="admin-pagination">
+        <a th:if="${users.hasPrevious()}"
+           th:href="@{/user_list(page=${users.number - 1},size=${users.size},keyword=${keyword},status=${status})}">
+            이전
+        </a>
 
-            <span th:text="${users.number + 1}"></span>
+        <span th:text="${users.number + 1}"></span>
 
-            <a th:if="${users.hasNext()}"
-               th:href="@{/user_list(page=${users.number + 1},size=${users.size},keyword=${keyword},status=${status})}">
-                다음
-            </a>
-        </div>
-    </section>
-</main>
+        <a th:if="${users.hasNext()}"
+           th:href="@{/user_list(page=${users.number + 1},size=${users.size},keyword=${keyword},status=${status})}">
+            다음
+        </a>
+    </div>
+</div>
 </body>
 </html>
