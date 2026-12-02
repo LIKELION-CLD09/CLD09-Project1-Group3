@@ -3,6 +3,7 @@ package com.walletguardian.controller;
 import com.walletguardian.security.CustomUserDetails;
 import com.walletguardian.common.TransactionType;
 import com.walletguardian.service.CalendarService;
+import com.walletguardian.service.CategoryService;
 import com.walletguardian.service.TransactionService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -22,6 +23,7 @@ import java.time.YearMonth;
 public class MemberController {
     private final TransactionService transactions;
     private final CalendarService calendar;
+    private final CategoryService categoryService;
 
     @GetMapping
     public String home() {
@@ -37,7 +39,7 @@ public class MemberController {
         model.addAttribute("month", selected);
         model.addAttribute("days", calendar.findMonth(userId, selected));
         model.addAttribute("offset", selected.atDay(1).getDayOfWeek().getValue() - 1);
-        return "calender";
+        return "calendar";
     }
 
     @GetMapping("/transactions")
@@ -58,15 +60,16 @@ public class MemberController {
         model.addAttribute("categoryId", categoryId);
         model.addAttribute("type", type);
         model.addAttribute("types", TransactionType.values());
-        return "member/transactions";
+        model.addAttribute("categories", categoryService.findCategories(userId, null));
+        return "category";
     }
 
     @GetMapping("/transactions/{id}")
     public String detail(Authentication authentication, @PathVariable Long id, Model model) {
         Long userId = memberId(authentication);
-        model.addAttribute("transaction", transactions.findTransaction(userId, id));
-        model.addAttribute("categories", transactions.categoryOptions(userId, id));
-        return "member/transaction-detail";
+        model.addAttribute("selectedTransaction", transactions.findTransaction(userId, id));
+        model.addAttribute("categoryOptions", transactions.categoryOptions(userId, id));
+        return "category";
     }
 
     @PostMapping("/transactions/{id}/category")

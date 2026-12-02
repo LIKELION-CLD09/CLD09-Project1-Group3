@@ -26,14 +26,14 @@ public class MemberManagementController {
     public String accounts(Authentication authentication, Model model) {
         Long member = memberId(authentication);
         model.addAttribute("accounts", accounts.findAccounts(member));
-        model.addAttribute("totalAssets", accounts.totalAssets(member).stripTrailingZeros().toPlainString());
-        return "member/accounts";
+        model.addAttribute("asset", accounts.totalAssets(member).stripTrailingZeros().toPlainString());
+        return "asset";
     }
 
     @GetMapping("/accounts/{id}")
     public String account(Authentication authentication, @PathVariable Long id, Model model) {
-        model.addAttribute("account", accounts.findAccount(memberId(authentication), id));
-        return "member/account-detail";
+        model.addAttribute("selectedAccount", accounts.findAccount(memberId(authentication), id));
+        return "asset";
     }
 
     @PostMapping("/accounts/{id}/name")
@@ -56,7 +56,8 @@ public class MemberManagementController {
             @RequestParam(required = false) TransactionType type, Model model) {
         model.addAttribute("categories", categories.findCategories(memberId(authentication), type));
         model.addAttribute("type", type);
-        return "member/categories";
+        model.addAttribute("manageCategories", true);
+        return "category";
     }
 
     @PostMapping("/categories")

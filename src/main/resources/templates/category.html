@@ -1,51 +1,121 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org"  lang="ko">
-    <head>
-        <title>카테고리 별 사용내역</title>
-        <link rel="stylesheet" th:href="@{/style.css}">
-        <meta charset="UTF-8"/>
-    </head>
-    <body>
-        <nav>
-            <div class="nav-bar">
-                <span class="logo">메뉴</span>
-                
-                <div class="menu">
-                    <ul class="nav-links">
-                        <li>가계부</li>
-                        <ul>
-                            <li><a th:href="@{/asset}">총 자산 확인하기</a></li>
-                            <li><a th:href="@{/category}">카테고리 별 사용내역</a></li>
-                            <li><a th:href="@{/calculator}">고정지출 비율 계산기</a></li>
-                        </ul>
-                    
-                        <li><a th:href="@{/my_info}">내 정보</a></li>
-                    </ul>
-                </div>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>카테고리별 사용내역</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}" href="../static/css/app.css">
+    <script defer th:src="@{/js/category.js}" src="../static/js/category.js"></script>
+</head>
+<body class="layout">
+    <nav class="sidebar">
+        <div class="menu">
+            <a class="menu-title on" th:href="@{/home}" href="home.html">가계부</a>
+            <div class="submenu">
+                <a th:href="@{/asset}" href="asset.html">총 자산 확인하기</a>
+                <a class="on" th:href="@{/category}" href="category.html">카테고리별 사용내역</a>
+                <a th:href="@{/calculator}" href="calculator.html">월 고정지출 비율 계산기</a>
+                <a th:href="@{/transfer}" href="transfer.html">송금</a>
             </div>
-        </nav>
-        
-        <select name="categories" id="category-select">
-            <option value="food">음식</option>
-            <option value="food">여가</option>
-            <option value="food">공부</option>
-        </select>
-        <br>
-        <table>
-            <thead>
-                <th>
-                    <tr>언제</tr>
-                    <tr>어디서</tr>
-                    <tr>무엇을</tr>
-                </th>
-            </thead>
-            <tbody>
-                <tr>
-                    <td>언제1</td>
-                    <td>어디서1</td>
-                    <td>무엇을1</td>
-                </tr>
-            </tbody>
-        </table>
-    </body>
+        </div>
+        <div class="menu">
+            <a class="menu-title" th:href="@{/mypage/view}" href="mypage-view.html">내 정보</a>
+            <div class="submenu">
+                <a th:href="@{/mypage/view}" href="mypage-view.html">내 정보 조회</a>
+                <a th:href="@{/mypage/edit}" href="mypage-edit.html">내 정보 수정</a>
+            </div>
+        </div>
+        <form class="logout" th:action="@{/logout}" method="post">
+            <button type="submit">로그아웃</button>
+        </form>
+    </nav>
+    <main class="content">
+        <p class="notice-msg" th:if="${message}" th:text="${message}"></p>
+        <section class="panel" th:if="${result != null}">
+            <h1>카테고리별 사용내역</h1>
+            <form method="get" th:action="@{/member/transactions}">
+                <label>조회 월 <input type="month" name="month" th:value="${month}" required></label>
+                <input type="hidden" name="categoryId" th:value="${categoryId}">
+                <label>날짜 <input type="date" name="date" th:value="${date}"></label>
+                <label>계좌 식별번호 <input type="number" name="accountId" min="1" th:value="${accountId}"></label>
+                <label>유형 <select name="type"><option value="">전체</option><option th:each="item : ${types}" th:value="${item}" th:text="${item.displayName}" th:selected="${item == type}"></option></select></label>
+                <button type="submit">조회</button>
+            </form>
+            <p><a th:href="@{/member/categories}">카테고리 생성·삭제</a> · <a th:href="@{/member/transactions(month=${month})}">전체 거래 내역</a></p>
+            <div class="chips">
+                <button type="button" data-category="" th:classappend="${categoryId == null} ? 'on'">전체</button>
+                <button hidden type="button" th:each="c, s : ${categories}" th:attr="hidden=null,data-category=${c.categoryId}" th:text="${c.categoryName}" th:classappend="${c.categoryId == categoryId} ? 'on'"></button>
+                <button type="button" class="on" data-category="food" th:remove="all">음식</button>
+                <button type="button" data-category="leisure" th:remove="all">여가</button>
+                <button type="button" data-category="study" th:remove="all">공부</button>
+            </div>
+            <table>
+                <thead><tr><th>날짜</th><th>내용</th><th>금액</th></tr></thead>
+                <tbody class="rows">
+                    <tr hidden th:each="t : ${result.content}" th:attr="hidden=null,data-category=${t.categoryId}">
+                        <td th:text="${#temporals.format(t.transactionAt, 'yyyy-MM-dd')}"></td>
+                        <td><a th:href="@{/member/transactions/{id}(id=${t.transactionId})}" th:text="${#strings.isEmpty(t.memo) ? '상세 보기' : t.memo}"></a></td>
+                        <td th:text="${t.amountText()} + '원'"></td>
+                    </tr>
+                    <tr data-category="food" th:remove="all"><td>2026-11-30</td><td>점심 식사</td><td>9,000원</td></tr>
+                    <tr data-category="leisure" th:remove="all"><td>2026-11-28</td><td>영화</td><td>15,000원</td></tr>
+                    <tr data-category="study" th:remove="all"><td>2026-11-27</td><td>도서 구입</td><td>22,000원</td></tr>
+                </tbody>
+            </table>
+            <p>
+                <a th:if="${result.hasPrevious()}" th:href="@{/member/transactions(month=${month},date=${date},accountId=${accountId},type=${type},categoryId=${categoryId},page=${result.number - 1})}">이전</a>
+                <span th:text="${result.number + 1}"></span>
+                <a th:if="${result.hasNext()}" th:href="@{/member/transactions(month=${month},date=${date},accountId=${accountId},type=${type},categoryId=${categoryId},page=${result.number + 1})}">다음</a>
+            </p>
+            <p class="empty-msg" th:hidden="${!result.empty}">해당 카테고리의 사용내역이 없습니다.</p>
+        </section>
+        <section class="panel" th:if="${selectedTransaction != null}" th:with="t=${selectedTransaction}">
+            <h1>거래 상세</h1>
+            <p><a th:href="@{/category}">거래 목록</a></p>
+            <dl>
+                <dt>일시</dt><dd th:text="${#temporals.format(t.transactionAt, 'yyyy-MM-dd HH:mm:ss')}"></dd>
+                <dt>계좌</dt><dd><a th:href="@{/member/accounts/{id}(id=${t.accountId})}" th:text="${t.accountId}"></a></dd>
+                <dt>유형</dt><dd th:text="${t.transactionType.displayName}"></dd>
+                <dt>금액</dt><dd th:text="|${t.amountText()}원|"></dd>
+                <dt>고정 거래</dt><dd th:text="${t.fixed ? '예' : '아니오'}"></dd>
+            </dl>
+            <form class="stack" th:if="${t.categoryEditable()}" method="post" th:action="@{/member/transactions/{id}/category(id=${t.transactionId})}">
+                <label>카테고리 <select name="categoryId">
+                    <option value="" th:selected="${t.categoryId == null}">미지정</option>
+                    <option th:each="option : ${categoryOptions}" th:value="${option.categoryId}" th:text="${option.categoryName}" th:selected="${option.categoryId == t.categoryId}"></option>
+                </select></label>
+                <button type="submit">카테고리 변경</button>
+            </form>
+            <p th:unless="${t.categoryEditable()}">송금 거래에는 카테고리를 지정하지 않습니다.</p>
+            <form class="stack" method="post" th:action="@{/member/transactions/{id}/memo(id=${t.transactionId})}">
+                <label>메모 <textarea name="memo" rows="4" th:text="${t.memo}"></textarea></label>
+                <button type="submit">메모 저장</button>
+            </form>
+            <p>메모는 최대 255자입니다. 거래 금액·유형·일시는 변경하지 않습니다.</p>
+        </section>
+        <section class="panel" th:if="${manageCategories == true}">
+            <h1>카테고리 관리</h1>
+            <p><a th:href="@{/category}">카테고리별 사용내역</a></p>
+            <form class="stack" method="get" th:action="@{/member/categories}">
+                <label>조회 유형 <select name="type"><option value="">전체</option><option value="INCOME" th:selected="${type != null and type.name() == 'INCOME'}">수입</option><option value="EXPENSE" th:selected="${type != null and type.name() == 'EXPENSE'}">지출</option></select></label>
+                <button type="submit">조회</button>
+            </form>
+            <form class="stack" method="post" th:action="@{/member/categories}">
+                <label>이름 <input name="categoryName" required></label>
+                <label>유형 <select name="transactionType"><option value="INCOME">수입</option><option value="EXPENSE">지출</option></select></label>
+                <button type="submit">등록</button>
+            </form>
+            <p>앞뒤 공백을 제외한 1~50자. 영문 대소문자를 구분합니다.</p>
+            <p th:if="${#lists.isEmpty(categories)}">등록된 카테고리가 없습니다.</p>
+            <table th:unless="${#lists.isEmpty(categories)}">
+                <thead><tr><th>이름</th><th>유형</th><th>삭제</th></tr></thead>
+                <tbody><tr th:each="c : ${categories}">
+                    <td th:text="${c.categoryName}"></td><td th:text="${c.transactionType.displayName}"></td>
+                    <td><form method="post" th:action="@{/member/categories/{id}/delete(id=${c.categoryId})}"><button type="submit" class="sub">삭제</button></form></td>
+                </tr></tbody>
+            </table>
+            <p>거래에서 사용 중인 카테고리는 삭제할 수 없습니다.</p>
+        </section>
+    </main>
+</body>
 </html>

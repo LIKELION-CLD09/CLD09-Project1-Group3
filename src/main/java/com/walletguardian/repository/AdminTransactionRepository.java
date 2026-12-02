@@ -23,9 +23,21 @@ public interface AdminTransactionRepository extends JpaRepository<Transaction, L
                         t.amount AS amount,
                         t.memo AS memo,
                         t.transaction_at AS transactionAt,
-                        CASE WHEN t.is_fixed THEN 1 ELSE 0 END AS fixedValue
+                        CASE WHEN t.is_fixed THEN 1 ELSE 0 END AS fixedValue,
+                        COALESCE(s.login_id,
+                            CASE WHEN t.transaction_type IN ('EXPENSE', 'TRANSFER_OUT')
+                                THEN u.login_id ELSE '-' END) AS sender,
+                        COALESCE(r.login_id,
+                            CASE WHEN t.transaction_type IN ('INCOME', 'TRANSFER_IN')
+                                THEN u.login_id ELSE '-' END) AS recipient
                     FROM transactions t
                     JOIN accounts a ON t.account_id = a.account_id
+                    JOIN users u ON a.user_id = u.user_id
+                    LEFT JOIN transfers tr ON t.transfer_id = tr.transfer_id
+                    LEFT JOIN accounts fa ON tr.from_account_id = fa.account_id
+                    LEFT JOIN accounts ta ON tr.to_account_id = ta.account_id
+                    LEFT JOIN users s ON fa.user_id = s.user_id
+                    LEFT JOIN users r ON ta.user_id = r.user_id
                     WHERE (:userId IS NULL OR a.user_id = :userId)
                     AND (:startAt IS NULL OR t.transaction_at >= :startAt)
                     AND (:endAt IS NULL OR t.transaction_at < :endAt)
@@ -59,5 +71,7 @@ public interface AdminTransactionRepository extends JpaRepository<Transaction, L
         String getMemo();
         LocalDateTime getTransactionAt();
         Integer getFixedValue();
+        String getSender();
+        String getRecipient();
     }
 }

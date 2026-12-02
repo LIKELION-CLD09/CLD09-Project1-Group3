@@ -6,6 +6,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.authentication.AnonymousAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Service;
+import com.walletguardian.domain.User;
+import com.walletguardian.repository.UserRepository;
 import org.springframework.transaction.annotation.Transactional;
 import com.walletguardian.domain.User;
 import com.walletguardian.repository.UserRepository;

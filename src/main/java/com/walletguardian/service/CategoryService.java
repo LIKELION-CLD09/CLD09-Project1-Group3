@@ -86,7 +86,7 @@ public class CategoryService {
         return false;
     }
     private void requireType(TransactionType type) {
-        if (type == null || !type.supportsCategory()) throw new IllegalArgumentException("카테고리 유형은 INCOME 또는 EXPENSE여야 합니다.");
+        if (type == null || !type.supportsCategory()) throw new IllegalArgumentException("카테고리 유형은 수입 또는 지출이어야 합니다.");
     }
     private void requireMember(Long userId) {
         if (userId == null || userId <= 0) throw new IllegalArgumentException("인증된 회원 식별 정보가 필요합니다.");

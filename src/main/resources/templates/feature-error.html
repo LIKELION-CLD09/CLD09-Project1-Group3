@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>요청 처리 안내</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}" href="../static/css/app.css">
+</head>
+<body class="layout">
+    <nav class="sidebar">
+        <div class="menu">
+            <a class="menu-title on" th:href="@{/home}" href="calendar.html">가계부</a>
+            <div class="submenu">
+                <a class="on" th:href="@{/asset}" href="asset.html">총 자산 확인하기</a>
+                <a th:href="@{/category}" href="category.html">카테고리별 사용내역</a>
+                <a th:href="@{/calculator}" href="calculator.html">월 고정지출 비율 계산기</a>
+                <a th:href="@{/transfer}" href="transfer.html">송금</a>
+            </div>
+        </div>
+        <div class="menu">
+            <a class="menu-title" th:href="@{/mypage/view}" href="mypage-view.html">내 정보</a>
+            <div class="submenu">
+                <a th:href="@{/mypage/view}" href="mypage-view.html">내 정보 조회</a>
+                <a th:href="@{/mypage/edit}" href="mypage-edit.html">내 정보 수정</a>
+            </div>
+        </div>
+        <form class="logout" th:action="@{/logout}" method="post">
+            <button type="submit">로그아웃</button>
+        </form>
+    </nav>
+    <main class="content"><section class="panel">
+        <h1>요청을 처리할 수 없습니다.</h1>
+        <p class="error-msg" role="alert" th:text="${message}"></p>
+        <p><a th:href="@{/home}">달력</a> · <a th:href="@{/asset}">계좌</a> · <a th:href="@{/category}">거래·카테고리</a></p>
+    </section></main>
+</body></html>

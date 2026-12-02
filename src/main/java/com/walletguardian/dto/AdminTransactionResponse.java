@@ -18,4 +18,16 @@ public class AdminTransactionResponse {
     private final String memo;
     private final LocalDateTime transactionAt;
     private final Boolean isFixed;
+    private final String sender;
+    private final String getter;
+
+    // 거래 번호 반환
+    public Long getId(){
+        return transactionId;
+    }
+
+    // 거래 시간 반환
+    public LocalDateTime getTime(){
+        return transactionAt;
+    }
 }

@@ -65,7 +65,9 @@ public class AdminTransactionService {
                 transaction.getAmount(),
                 transaction.getMemo(),
                 transaction.getTransactionAt(),
-                transaction.getFixedValue() == 1
+                transaction.getFixedValue() == 1,
+                transaction.getSender(),
+                transaction.getRecipient()
         );
     }
 }

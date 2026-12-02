@@ -1,28 +1,72 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
-    <head>
-        <title>총 자산 확인</title>
-        <link rel="stylesheet" th:href="@{/style.css}"/>
-        <meta charset="UTF-8"/>
-    </head>
-    <body>
-        <nav>
-            <div class="nav-bar">
-                <div class="menu">
-                    <ul class="nav-links">
-                        <li>가계부</li>
-                        <li><a href="@{/asset}">총 자산 확인하기</a></li><br>
-                        <li><a href="@{/category}">카테고리 별 사용내역</a></li><br>
-                        <li><a href="@{/calculator}">고정지출 비율 계산기</a></li><br>
-                        <li><a href="@{/my_info}">내 정보</a></li>
-                    </ul>
-                </div>
+<html xmlns:th="http://www.thymeleaf.org" lang="ko">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>총 자산 확인</title>
+    <link rel="stylesheet" th:href="@{/css/app.css}" href="../static/css/app.css">
+</head>
+<body class="layout">
+    <nav class="sidebar">
+        <div class="menu">
+            <a class="menu-title on" th:href="@{/home}" href="calendar.html">가계부</a>
+            <div class="submenu">
+                <a class="on" th:href="@{/asset}" href="asset.html">총 자산 확인하기</a>
+                <a th:href="@{/category}" href="category.html">카테고리별 사용내역</a>
+                <a th:href="@{/calculator}" href="calculator.html">월 고정지출 비율 계산기</a>
+                <a th:href="@{/transfer}" href="transfer.html">송금</a>
             </div>
-        </nav>
-        
-        <div id="asset">
-            총 자산 <p th:text="${asset}"></p>
-            <p th:each="account, stat: ${accounts}" th:text="|계좌${stat.index}: ${account.balance}원|"></p>
         </div>
-    </body>
+        <div class="menu">
+            <a class="menu-title" th:href="@{/mypage/view}" href="mypage-view.html">내 정보</a>
+            <div class="submenu">
+                <a th:href="@{/mypage/view}" href="mypage-view.html">내 정보 조회</a>
+                <a th:href="@{/mypage/edit}" href="mypage-edit.html">내 정보 수정</a>
+            </div>
+        </div>
+        <form class="logout" th:action="@{/logout}" method="post">
+            <button type="submit">로그아웃</button>
+        </form>
+    </nav>
+    <main class="content">
+        <p class="notice-msg" th:if="${message}" th:text="${message}"></p>
+        <section class="panel" th:if="${selectedAccount == null}">
+            <h1>총 자산</h1>
+            <p class="total" th:text="${asset != null ? asset + '원' : '-'}">1500000원</p>
+            <table>
+                <thead><tr><th>은행</th><th>계좌 별칭</th><th>잔액</th></tr></thead>
+                <tbody>
+                    <tr hidden th:each="account : ${accounts}" th:attr="hidden=null">
+                        <td th:text="${account.bankName}"></td>
+                        <td><a th:href="@{/member/accounts/{id}(id=${account.accountId})}" th:title="${account.accountNumber}" th:text="${account.accountName ?: account.accountNumber}"></a></td>
+                        <td th:text="${account.balanceText()} + '원'"></td>
+                    </tr>
+                    <tr th:remove="all"><td>예시은행</td><td>생활비</td><td>1,500,000원</td></tr>
+                    <tr class="empty" th:if="${#lists.isEmpty(accounts)}" hidden th:attr="hidden=null"><td colspan="3">등록된 계좌가 없습니다.</td></tr>
+                </tbody>
+            </table>
+        </section>
+        <section class="panel" th:if="${selectedAccount != null}" th:with="a=${selectedAccount}">
+            <h1>계좌 상세</h1>
+            <p><a th:href="@{/asset}">계좌 목록</a></p>
+            <dl>
+                <dt>은행</dt><dd th:text="${a.bankName}"></dd>
+                <dt>계좌번호</dt><dd th:text="${a.accountNumber}"></dd>
+                <dt>별칭</dt><dd th:text="${a.accountName}"></dd>
+                <dt>잔액</dt><dd th:text="|${a.balanceText()}원|"></dd>
+                <dt>상태</dt><dd th:text="${a.status.displayName}"></dd>
+            </dl>
+            <p><a th:href="@{/member/transactions(accountId=${a.accountId})}">이 계좌의 거래 내역</a></p>
+            <form class="stack" th:if="${a.editable()}" method="post" th:action="@{/member/accounts/{id}/name(id=${a.accountId})}">
+                <label>별칭 <input name="accountName" th:value="${a.accountName}"></label>
+                <button type="submit">별칭 저장</button>
+            </form>
+            <form th:if="${a.editable()}" method="post" th:action="@{/member/accounts/{id}/disconnect(id=${a.accountId})}">
+                <p>연결을 해제해도 기존 잔액과 거래 내역은 보존됩니다.</p>
+                <button type="submit" class="sub">연결 해제</button>
+            </form>
+            <p th:unless="${a.editable()}">현재 상태에서는 별칭 변경과 연결 해제를 할 수 없습니다.</p>
+        </section>
+    </main>
+</body>
 </html>
