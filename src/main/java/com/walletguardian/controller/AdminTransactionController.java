@@ -23,7 +23,7 @@ public class AdminTransactionController {
     // 입출금 내역 조회 및 검색
     @GetMapping
     public String list(Authentication authentication,
-                       @RequestParam(required = false) Long userId,
+                       @RequestParam(required = false) String loginId,
                        @RequestParam(required = false)
                        @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
                        @RequestParam(defaultValue = "0") int page,
@@ -31,8 +31,8 @@ public class AdminTransactionController {
                        Model model){
         adminAccessService.requireAdmin(authentication);
 
-        model.addAttribute("transactions", adminTransactionService.findAll(userId, date, page, size));
-        model.addAttribute("userId", userId);
+        model.addAttribute("transactions", adminTransactionService.findAll(loginId, date, page, size));
+        model.addAttribute("loginId", loginId);
         model.addAttribute("date", date);
 
         return "monitoring";

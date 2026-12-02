@@ -28,9 +28,9 @@
 
 <div class="admin-card">
     <form class="admin-search" th:action="@{/monitoring}" method="get">
-        <label for="userId">회원번호</label>
-        <input type="number" id="userId"
-               name="userId" th:value="${userId}" min="1">
+        <label for="loginId">회원 ID</label>
+        <input type="text" id="loginId"
+               name="loginId" th:value="${loginId}">
 
         <label for="date">거래 날짜</label>
         <input type="date" id="date"
@@ -73,14 +73,14 @@
 
     <div class="admin-pagination">
         <a th:if="${transactions.hasPrevious()}"
-           th:href="@{/monitoring(page=${transactions.number - 1},size=${transactions.size},userId=${userId},date=${date})}">
+           th:href="@{/monitoring(page=${transactions.number - 1},size=${transactions.size},loginId=${loginId},date=${date})}">
             이전
         </a>
 
         <span th:text="${transactions.number + 1}"></span>
 
         <a th:if="${transactions.hasNext()}"
-           th:href="@{/monitoring(page=${transactions.number + 1},size=${transactions.size},userId=${userId},date=${date})}">
+           th:href="@{/monitoring(page=${transactions.number + 1},size=${transactions.size},loginId=${loginId},date=${date})}">
             다음
         </a>
     </div>

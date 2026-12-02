@@ -43,7 +43,7 @@
             <td th:text="${notice.id}"></td>
             <td th:text="${notice.writer}"></td>
             <td>
-                <a th:href="@{/notice_detail(id=${notice.id})}"
+                <a th:href="@{/admin/notices/{noticeId}(noticeId=${notice.id})}"
                    th:text="${notice.title}"></a>
             </td>
             <td th:text="${notice.content}"></td>

@@ -50,7 +50,12 @@ public class NoticeService {
     public NoticeResponse findById(Long noticeId){
         Notice notice = findNotice(noticeId);
 
-        return new NoticeResponse(notice);
+        // 공지사항 작성자 조회
+        String writer = userRepository.findById(notice.getAdminId())
+                .map(User::getLoginId)
+                .orElse("-");
+
+        return new NoticeResponse(notice, writer);
     }
 
     // 공지사항 등록

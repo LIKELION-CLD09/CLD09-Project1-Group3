@@ -27,6 +27,19 @@ public class AdminNoticeController {
         return "notice";
     }
 
+    // 공지사항 상세 조회
+    @GetMapping("/admin/notices/{noticeId}")
+    public String detail(Authentication authentication,
+                         @PathVariable Long noticeId,
+                         Model model){
+        adminAccessService.requireAdmin(authentication);
+
+        NoticeResponse notice = noticeService.findById(noticeId);
+        model.addAttribute("notice", notice);
+
+        return "notice_detail";
+    }
+
     // 공지사항 등록 화면
     @GetMapping({"/admin/notices/new", "/notice_create"})
     public String createForm(Authentication authentication, Model model){
@@ -54,7 +67,9 @@ public class AdminNoticeController {
 
     // 공지사항 수정 화면
     @GetMapping("/admin/notices/{noticeId}/edit")
-    public String editForm(Authentication authentication, @PathVariable Long noticeId, Model model){
+    public String editForm(Authentication authentication,
+                           @PathVariable Long noticeId,
+                           Model model){
         adminAccessService.requireAdmin(authentication);
 
         NoticeResponse notice = noticeService.findById(noticeId);
@@ -66,7 +81,7 @@ public class AdminNoticeController {
         model.addAttribute("noticeId", noticeId);
         model.addAttribute("noticeRequest", noticeRequest);
 
-        return "admin/notice/edit";
+        return "notice_edit";
     }
 
     // 공지사항 수정
@@ -80,17 +95,18 @@ public class AdminNoticeController {
 
         if (bindingResult.hasErrors()){
             model.addAttribute("noticeId", noticeId);
-            return "admin/notice/edit";
+            return "notice_edit";
         }
 
         noticeService.update(noticeId, noticeRequest);
 
-        return "redirect:/notice";
+        return "redirect:/admin/notices/" + noticeId;
     }
 
     // 공지사항 삭제
     @PostMapping("/admin/notices/{noticeId}/delete")
-    public String delete(Authentication authentication, @PathVariable Long noticeId){
+    public String delete(Authentication authentication,
+                         @PathVariable Long noticeId){
         adminAccessService.requireAdmin(authentication);
 
         noticeService.delete(noticeId);

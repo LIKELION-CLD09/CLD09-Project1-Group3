@@ -30,18 +30,19 @@
     <h2 th:text="${notice.title}">공지 제목</h2>
     <p>
         작성자: <span th:text="${notice.writer}"></span> |
-        작성시간: <span th:text="${notice.time}"></span>
+        작성시간: <span th:text="${notice.createdAt}"></span>
     </p>
     <hr>
     <div th:text="${notice.content}">공지 본문</div>
 
     <div class="notice-actions">
-        <a th:href="@{/notice_edit(id=${notice.id})}" class="notice-button">수정</a>
+        <a th:href="@{/admin/notices/{noticeId}/edit(noticeId=${notice.noticeId})}"
+           class="notice-button">수정</a>
 
-        <form th:action="@{/notice_delete}" method="post"
+        <form th:action="@{/admin/notices/{noticeId}/delete(noticeId=${notice.noticeId})}"
+              method="post"
               onsubmit="return confirm('이 공지사항을 삭제하시겠습니까?');"
               style="display: inline;">
-            <input type="hidden" name="id" th:value="${notice.id}">
             <button type="submit" class="notice-button">삭제</button>
         </form>
 
