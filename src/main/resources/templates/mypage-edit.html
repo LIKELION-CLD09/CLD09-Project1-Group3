@@ -48,7 +48,7 @@
         </section>
         <section class="panel">
             <h2>등록된 계좌</h2>
-            <form hidden class="row" th:each="a : ${accounts}" th:action="@{/mypage/accounts/{id}/delete(id=${a.accountId})}" method="post" th:attr="hidden=null">
+            <form hidden class="row" th:each="a : ${accounts}" th:action="@{/mypage/accounts/{id}/delete(id=${a.accountId})}" method="post" onsubmit="return confirm('이 계좌의 연결을 해제하시겠습니까?');" th:attr="hidden=null">
                 <span th:text="|${a.bankName} ${a.accountNumber}|"></span>
                 <button type="submit" class="sub">연결 해제</button>
             </form>
