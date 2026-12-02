@@ -15,7 +15,7 @@ import java.time.LocalDate;
 
 @Controller
 @RequiredArgsConstructor
-@RequestMapping("/admin/transactions")
+@RequestMapping({"/admin/transactions", "/monitoring"})
 public class AdminTransactionController {
     private final AdminTransactionService adminTransactionService;
     private final AdminAccessService adminAccessService;
@@ -35,6 +35,6 @@ public class AdminTransactionController {
         model.addAttribute("userId", userId);
         model.addAttribute("date", date);
 
-        return "admin/transaction/list";
+        return "monitoring";
     }
 }

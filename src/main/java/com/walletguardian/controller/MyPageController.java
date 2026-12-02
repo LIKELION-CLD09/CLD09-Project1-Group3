@@ -23,12 +23,22 @@ public class MyPageController {
     private final UserService userService;
     private final AccountService accountService;
 
-    @GetMapping({"/my_info", "/mypage/view", "/mypage/edit"})
-    public String myInfoPage(@AuthenticationPrincipal CustomUserDetails userDetails, Model model, HttpServletRequest request) {
+    // 1. 내 정보 조회 -> mypage-view.html 연결
+    @GetMapping({"/my_info", "/mypage/view"})
+    public String myPageView(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
         Long userId = userDetails.getUser().getUserId();
         model.addAttribute("user", userService.getUser(userId));
         model.addAttribute("accounts", accountService.findAccounts(userId));
-        return request.getRequestURI().endsWith("/edit") ? "mypage-edit" : "mypage-view";
+        return "mypage-view";
+    }
+
+    // 2. 내 정보 수정 -> mypage-edit.html 연결
+    @GetMapping("/mypage/edit")
+    public String myPageEdit(@AuthenticationPrincipal CustomUserDetails userDetails, Model model) {
+        Long userId = userDetails.getUser().getUserId();
+        model.addAttribute("user", userService.getUser(userId));
+        model.addAttribute("accounts", accountService.findAccounts(userId));
+        return "mypage-edit";
     }
 
     @PostMapping({"/my_info/edit", "/mypage/edit"})
@@ -60,7 +70,7 @@ public class MyPageController {
         } catch (IllegalArgumentException e) {
             redirectAttributes.addFlashAttribute("error", e.getMessage());
         }
-        return "redirect:/my_info";
+        return "redirect:/mypage/edit";
     }
 
     @PostMapping({"/my_info/accounts/{accountId}/delete", "/mypage/accounts/{accountId}/delete"})

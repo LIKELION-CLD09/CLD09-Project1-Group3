@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.*;
 
 @Controller
 @RequiredArgsConstructor
-@RequestMapping("/admin/users")
+@RequestMapping({"/admin/users", "/user_list"})
 public class AdminUserController {
     private final AdminUserService adminUserService;
     private final AdminAccessService adminAccessService;

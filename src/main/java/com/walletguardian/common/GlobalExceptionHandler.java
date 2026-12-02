@@ -8,7 +8,7 @@ import org.springframework.web.servlet.ModelAndView;
 public class GlobalExceptionHandler {
     @ExceptionHandler(ApiException.class)
     public ModelAndView handleApiException(ApiException e){
-        ModelAndView mav = new ModelAndView("error");
+        ModelAndView mav = new ModelAndView("member/error");
         mav.setStatus(e.getStatus());
         mav.addObject("status", e.getStatus().value());
         mav.addObject("message", e.getMessage());
