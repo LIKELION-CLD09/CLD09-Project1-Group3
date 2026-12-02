@@ -5,7 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>월 고정지출 비율 계산기</title>
     <link rel="stylesheet" th:href="@{/css/app.css}" href="../static/css/app.css">
-    <script defer th:src="@{/js/calculator.js}" src="../static/js/calculator.js"></script>
 </head>
 <body class="layout">
     <nav class="sidebar">
@@ -32,20 +31,21 @@
     <main class="content">
         <section class="panel">
             <h1>월 고정지출 비율 계산기</h1>
-            <form class="calc">
-                <label>이번 달 수입 <input type="number" class="income" min="0"></label>
+            <form class="calc" method="get" th:action="@{/calculator}">
+                <label>조회 월 <input type="month" name="month" th:value="${statistics.month}" required></label>
+                <label>전체 지출 (원) <input type="text" class="income" th:value="${statistics.expenseText()}" readonly></label>
                 <div class="pays">
-                    <label>고정지출 1 <input type="number" class="pay" min="0"></label>
-                    <label>고정지출 2 <input type="number" class="pay" min="0"></label>
-                    <label>고정지출 3 <input type="number" class="pay" min="0"></label>
+                    <label>고정 지출 합계 (원) <input type="text" class="pay" th:value="${statistics.fixedExpenseText()}" readonly></label>
+                    <label hidden>고정지출 2 <input type="number" class="pay" min="0"></label>
+                    <label hidden>고정지출 3 <input type="number" class="pay" min="0"></label>
                 </div>
                 <div class="buttons">
-                    <button type="button" class="sub add">지출 항목 추가</button>
-                    <button type="submit">계산하기</button>
+                    <button type="button" class="sub add" hidden disabled>지출 항목 추가</button>
+                    <button type="submit">조회하기</button>
                 </div>
             </form>
         </section>
-        <section class="panel result">계산 결과</section>
+        <section class="panel result" th:text="|${statistics.month} 고정 지출 비율: ${statistics.ratio}% (고정 지출 ÷ 전체 지출 × 100)|">계산 결과</section>
     </main>
 </body>
 </html>

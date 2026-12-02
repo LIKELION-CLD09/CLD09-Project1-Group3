@@ -64,7 +64,7 @@ public class AccountService {
     }
     private void requireActive(Account account) {
         if (account.getStatus() != AccountStatus.ACTIVE) {
-            throw new MemberOperationConflictException("ACTIVE 상태의 계좌만 별칭 변경 또는 연결 해제가 가능합니다.");
+            throw new MemberOperationConflictException("정상 사용 중인 계좌만 별칭 변경 또는 연결 해제가 가능합니다.");
         }
     }
     private void requireMember(Long userId) {

@@ -49,7 +49,9 @@ public class HomeController {
         model.addAttribute("month", selected);
         model.addAttribute("categoryId", categoryId);
         model.addAttribute("types", TransactionType.values());
-        model.addAttribute("result", transactions.findTransactions(userId, selected, null, null, categoryId, null, page));
+        var result = transactions.findTransactions(userId, selected, null, null, categoryId, null, page);
+        model.addAttribute("result", result);
+        model.addAttribute("transactions", result.getContent());
         return "category";
     }
     private Long memberId(Authentication authentication) {

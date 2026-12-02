@@ -44,6 +44,10 @@ function render() {
                 popup.querySelector(".popup-date").textContent = key;
                 popup.querySelector(".popup-income").textContent = won(info && info.income);
                 popup.querySelector(".popup-expense").textContent = won(info && info.expense);
+                const link = popup.querySelector(".popup-transactions");
+                const url = new URL(link.href);
+                url.searchParams.set("date", key);
+                link.href = url.toString();
                 popup.hidden = false;
             });
         }
@@ -53,7 +57,10 @@ function render() {
 
 function move(step) {
     current.setMonth(current.getMonth() + step);
-    render();
+    // 월 변경은 서버에 재조회하여 해당 월의 실제 거래 합계를 받는다.
+    const url = new URL(window.location.href);
+    url.searchParams.set("month", `${current.getFullYear()}-${pad(current.getMonth() + 1)}`);
+    window.location.assign(url.toString());
 }
 
 calendar.querySelector(".prev").addEventListener("click", () => move(-1));
