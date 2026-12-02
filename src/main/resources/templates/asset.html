@@ -26,6 +26,7 @@
                 <a th:href="@{/mypage/edit}" href="mypage-edit.html">내 정보 수정</a>
             </div>
         </div>
+        <th:block th:replace="~{fragments/notice-link :: link}"></th:block>
         <form class="logout" th:action="@{/logout}" method="post">
             <button type="submit">로그아웃</button>
         </form>

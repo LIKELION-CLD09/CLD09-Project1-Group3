@@ -62,3 +62,10 @@ dd p { margin: 0 0 6px; }
     .layout { flex-direction: column; padding: 16px; }
     .sidebar { width: 100%; }
 }
+
+/* 사이드바 공지사항 링크 (로그아웃 바로 위) */
+.sidebar .notice-link { margin-top: auto; font-size: 14px; font-weight: 600; text-decoration: underline; }
+.sidebar .notice-link:hover { color: #e8503a; }
+.notice-link + .logout { margin-top: 0; }
+.notice-meta { color: #777; font-size: 14px; }
+.notice-body { margin: 20px 0; line-height: 1.7; white-space: pre-wrap; text-align: left; }
